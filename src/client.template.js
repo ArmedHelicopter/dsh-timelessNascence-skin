@@ -14,7 +14,7 @@ window.__ModuleLoader__.load({
 
     const LOGO = '__ASSET_LOGO__'
     // 顶边居中的是菜单名；左侧品牌位才是正式名字
-    const CAPTION_BRAND = 'TMLS-EVENT-HORIZON'
+    const CAPTION_BRAND = 'Timeless Nascence'
     const BRAND_NAME = 'NASCENCE HARNESS'
     // 像素图标：build-client.mjs 会把占位符替换成 data URI，CSS 里再插值
     const ICON_PLUGIN = '__ICON_PLUGIN__'
@@ -575,7 +575,7 @@ html[data-windows-titlebar][data-dsh-nascence-skin] body:not([data-ds-dark-theme
   );
 }
 
-/* caption 居中的菜单名：TMLS-EVENT-HORIZON */
+/* caption 居中的菜单名：Timeless Nascence */
 html[data-windows-titlebar][data-dsh-nascence-skin] [class*='frame']:has(> [class*='centerCol'])::after {
   content: '${CAPTION_BRAND}';
   position: absolute;
@@ -594,7 +594,7 @@ html[data-windows-titlebar][data-dsh-nascence-skin] [class*='frame']:has(> [clas
   letter-spacing: 0.2em;
   transform: scale(1.06, 0.72);
   transform-origin: center center;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
   color: #e8ecf8;
   text-shadow: 0 0 10px rgba(140, 107, 255, 0.85), 0 1px 0 rgba(10, 14, 36, 0.45);
@@ -2566,10 +2566,10 @@ html[data-dsh-nascence-skin] :is(textarea, input, [contenteditable]:not([content
             '星尘正在缓慢坍缩成答案...',
           ],
           2: [
-            '星尘坍缩中，请稍候，观测者...',
+            '星尘坍缩中，请稍候，管理员...',
             '这条星轨比预想的深邃一些...',
             '正在穿越引力奇点...',
-            '观测者，这次的推演消耗了不少星尘哦...',
+            '管理员，这次的推演消耗了不少星尘哦...',
             '再给我一点时间，马上就能穿出视界...',
           ],
         }
@@ -2651,14 +2651,7 @@ html[data-dsh-nascence-skin] :is(textarea, input, [contenteditable]:not([content
 
         // 新会话首屏标题：随机替换“探索未至之境”
         const HERO_LINES = [
-          '视界已展开，观测者。',
-          '欢迎回到星轨观测台，观测者。',
-          '今天的星尘流向很平静，想从哪里开始？',
-          '吸积盘运转正常，随时可以启程。',
-          '咔嚓——先把此刻的灵感框进视界吧。',
-          '引力场已校准，把问题交给我吧，观测者。',
-          '在时间静止的角落里，慢慢想也没关系。',
-          '今天想观测哪一片未知星域？',
+          '来探索新的宇宙吧，管理员',
         ]
         let lastHeroLine = ''
         let heroVisible = false

@@ -36,7 +36,7 @@
 - **深/浅双色宇宙配色**：深色采用 Void/Deep 暗蓝玻璃面板、Cobalt 钴蓝主操作按钮、Cobalt-Hi 焦点环、Star-Gold 星金徽标/警示与 Horizon 吸积紫辉光；浅色采用银白面板与钴蓝点缀。
 - **微妙扫描线与星野背景**：保留克制的 CRT 扫描线，并新增纯 CSS `radial-gradient` 点阵星野背景（默认开启）。
 - **实时可调主题选项**：在 **设置 → Nascence 主题** 中随时切换字体方案、中文字体、扫描线与星野背景开关。
-- **字标与文案定制**：顶栏字标 `TMLS-EVENT-HORIZON`，侧栏品牌名 `NASCENCE HARNESS`，首屏与运行态提示采用 Timeless Nascence 宇宙观测者语气。
+- **字标与文案定制**：顶栏字标 `TMLS-EVENT-HORIZON`，侧栏品牌名 `NASCENCE HARNESS`，首屏与运行态提示采用 Timeless Nascence 宇宙管理员语气。
 
 ---
 
