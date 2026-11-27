@@ -1,6 +1,6 @@
 # dsh-nascence-skin
 
-适用于 DeepSeek Harness 的 **Timeless Nascence** 主题客户端皮肤——以深空暗蓝（Void / Deep）、钴蓝（Cobalt）、星金（Star-Gold）与吸积紫（Horizon）为核心配色，提供深/浅双主题、硬切角（bevel）控件、克制的扫描线、可选星野背景，以及多套中英文字体方案。
+适用于 DeepSeek Harness 的 **Timeless Nascence** 主题客户端皮肤——以藏青 / 黑 / 白为核心、钴蓝点缀的极简科技风：平面表面、1px 发丝线、无衬线字体、标题栏与首屏的横向光痕纹样，以及每次启动播放一次的启动动画（设置可关、可开声音）。
 
 > [!NOTE]
 > 本皮肤代码基于 `dsh-closure-skin`（MIT License，致谢原作者 FSYRG）改造，遵循 [MIT 许可证](LICENSE)；内置字体（Fusion Pixel 12px 与 Orbitron 900）均遵循 SIL OFL 1.1，详见 `FONT-NOTICE.md` 与 `LICENSE-FONT`。
@@ -33,10 +33,10 @@
 
 ## 核心功能
 
-- **深/浅双色宇宙配色**：深色采用 Void/Deep 暗蓝玻璃面板、Cobalt 钴蓝主操作按钮、Cobalt-Hi 焦点环、Star-Gold 星金徽标/警示与 Horizon 吸积紫辉光；浅色采用银白面板与钴蓝点缀。
-- **微妙扫描线与星野背景**：保留克制的 CRT 扫描线，并新增纯 CSS `radial-gradient` 点阵星野背景（默认开启）。
-- **实时可调主题选项**：在 **设置 → Nascence 主题** 中随时切换字体方案、中文字体、扫描线与星野背景开关。
-- **字标与文案定制**：顶栏字标 `TMLS-EVENT-HORIZON`，侧栏品牌名 `NASCENCE HARNESS`，首屏与运行态提示采用 Timeless Nascence 宇宙管理员语气。
+- **深/浅双主题**：深色 void #05070f 底 + navy 面板 + 白字；浅色 #f6f7fb 底 + 白面板 + 藏青字；钴蓝只用于焦点、激活与链接。
+- **启动动画**：`assets/splash.webm` 由 `/dsh-nascence-skin/assets/splash.webm` 路由提供（支持 Range），每个应用会话播放一次，点击或 Esc 跳过；可选极淡星野背景（默认关闭）。
+- **实时可调主题选项**：在 **设置 → Nascence 主题** 中切换字体方案（默认无衬线，像素为可选）、中文字体、星野背景、启动动画及其声音。
+- **字标与文案定制**：顶栏字标 `Timeless Nascence`，侧栏品牌名 `TIMELESS NASCENCE`，首屏与运行态提示采用 Timeless Nascence 宇宙管理员语气。
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "dsh-nascence-skin",
   "version": "0.1.1",
-  "description": "Timeless Nascence 配套皮肤：深空钴蓝与星金配色、微扫描线与星野背景",
+  "description": "Timeless Nascence 配套皮肤：藏青 / 黑 / 白极简科技风，横向光痕纹样与启动动画",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.png",
@@ -15,6 +15,7 @@
   "files": [
     "locale",
     "lib",
+    "assets",
     "icon.png",
     "cordis.patch.yml",
     "LICENSE",
@@ -26,8 +27,7 @@
     "dsh-plugin",
     "dsh-skin",
     "client-theme",
-    "pixel-art",
-    "crt",
+    "minimal",
     "nascence",
     "timeless-nascence"
   ],

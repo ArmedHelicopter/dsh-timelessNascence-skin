@@ -9,42 +9,10 @@ const SRC = path.join(PKG_ROOT, 'src')
 const OUT = path.join(PKG_ROOT, 'lib/client.js')
 
 // 占位符 → 素材文件名（在 src/ 下查找）
+// 只保留品牌徽记（∞ + 罗盘星印）；宿主原生图标不再替换
 const ASSETS = {
   __ASSET_LOGO__: 'logo-glow.png',
-  __ICON_PLUGIN__: 'plugin-cat.png',
-  __ICON_BOT__: 'bot.png',
-  __ICON_MORE__: 'more.png',
-  __ICON_SPINNER__: 'spinner.png',
-  __ICON_FOLDER_CLOSED__: 'folder-closed.png',
-  __ICON_FOLDER_OPEN__: 'folder-open.png',
-  __ICON_PIN__: 'pin-arrow.png',
-  __ICON_ARCHIVE__: 'archive.png',
-  __ICON_RUNNING_TAIL__: 'running-tail.png',
-  __ICON_WIRELINE__: 'wireline-mask.png',
-  __ICON_PLUS__: 'plus-pixel.png',
-  __ICON_RANK_A__: 'rank-a.png',
-  __ICON_RANK_S__: 'rank-s.png',
-  __ICON_RANK_SS__: 'rank-ss.png',
-  __ICON_RANK_SSS__: 'rank-sss.png',
-  __ICON_PERM_LOCK__: 'perm-lock.png',
-  __ICON_PERM_UNLOCK__: 'perm-unlock.png',
-  __ICON_PERM_FULL__: 'perm-full.png',
-  __ICON_REFRESH_REPLAY__: 'refresh-replay.png',
   __ICON_GUIDE_HERO__: 'guide-hero.png',
-  __ICON_PLUGIN_GLOW__: 'plugin-glow.png',
-  __ICON_BOT_GLOW__: 'bot-glow.png',
-  __ICON_MORE_GLOW__: 'more-glow.png',
-  __ICON_PIN_GLOW__: 'pin-glow.png',
-  __ICON_ARCHIVE_GLOW__: 'archive-glow.png',
-  __ICON_REFRESH_GLOW__: 'refresh-glow.png',
-  __ICON_REFRESH_LIGHT_GLOW__: 'refresh-light-glow.png',
-  __ICON_FOLDER_CLOSED_GLOW__: 'folder-closed-glow.png',
-  __ICON_FOLDER_CLOSED_LIGHT_GLOW__: 'folder-closed-light-glow.png',
-  __ICON_FOLDER_OPEN_GLOW__: 'folder-open-glow.png',
-  __ICON_FOLDER_OPEN_LIGHT_GLOW__: 'folder-open-light-glow.png',
-  __ICON_PERM_LOCK_LIGHT__: 'perm-lock-light.png',
-  __ICON_PERM_UNLOCK_LIGHT__: 'perm-unlock-light.png',
-  __ICON_PERM_FULL_LIGHT__: 'perm-full-light.png',
 }
 
 function findIn(dir, name) {
