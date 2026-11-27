@@ -66,6 +66,8 @@
 ## 6. 启动动画（splash）
 
 - 素材：`assets/splash.webm`，1440×480，约 3.9s，VP9 + Opus，由宿主路由 `/dsh-nascence-skin/assets/splash.webm` 提供并支持 Range。
+- 来源：本项目自制（∞ 描边生长 + 星形闪现 + 轨道线，纯黑底），可重跑的源页面在 pet 仓库 `promo/src/splash.html`；
+  早期版本是从参考视频裁的一段，已替换，不再包含任何第三方画面。
 - 流程：全窗黑底 → 视频居中 `object-fit: cover` → 播放结束（或 4.2s 上限）→ 淡入 `Timeless Nascence` 字标 + 下方 `--tn-splash-streak` → 停留 0.6s → 整层淡出 0.5s。
 - 可跳过：点击或 Esc；每个应用会话只播一次（`sessionStorage`）。视频加载失败则静默跳过。
 - 声音默认静音，设置里可开。
