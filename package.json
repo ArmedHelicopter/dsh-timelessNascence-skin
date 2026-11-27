@@ -1,7 +1,7 @@
 {
-  "name": "dsh-closure-skin",
+  "name": "dsh-nascence-skin",
   "version": "0.1.1",
-  "description": "可露希尔配套皮肤：街机像素风格，罗德岛天才工程师特供工作站",
+  "description": "Timeless Nascence 配套皮肤：深空钴蓝与星金配色、微扫描线与星野背景",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.png",
@@ -28,8 +28,8 @@
     "client-theme",
     "pixel-art",
     "crt",
-    "arknights",
-    "closure"
+    "nascence",
+    "timeless-nascence"
   ],
   "dsh": {
     "bundle": {
@@ -46,14 +46,6 @@
   "engines": {
     "dsh": ">=0.2.0"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/fengshiyangrouguan/dsh-closure-skin.git"
-  },
-  "homepage": "https://github.com/fengshiyangrouguan/dsh-closure-skin#readme",
-  "bugs": {
-    "url": "https://github.com/fengshiyangrouguan/dsh-closure-skin/issues"
-  },
   "license": "MIT",
-  "author": "FSYRG"
+  "author": "dsh-nascence contributors"
 }

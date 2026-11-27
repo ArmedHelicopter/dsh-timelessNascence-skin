@@ -5,8 +5,19 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 
-const require = createRequire('E:/project/tools/spinecheck/')
-const { chromium } = require('playwright-core')
+let chromium
+try {
+  const mod = await import('playwright-core')
+  chromium = mod.chromium
+} catch {
+  try {
+    const mod = await import('playwright')
+    chromium = mod.chromium
+  } catch {
+    const fallback = createRequire('E:/project/tools/spinecheck/')
+    chromium = fallback('playwright-core').chromium
+  }
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CLIENT = path.join(ROOT, 'lib/client.js')
@@ -30,13 +41,13 @@ body{display:grid;place-items:center;padding:24px}
   --dsw-static-neutral-bluish-00:#fff;--dsw-static-neutral-bluish-50:#f9fafb;--dsw-static-neutral-bluish-300:#cfd3d6;--dsw-static-neutral-bluish-400:#adb2b8;--dsw-static-neutral-bluish-600:#81858c;--dsw-static-neutral-bluish-700:#61666b;--dsw-static-neutral-bluish-1000:#0f1115;
   --dsw-alias-label-primary:var(--dsw-static-neutral-bluish-1000);--dsw-alias-label-secondary:var(--dsw-static-neutral-bluish-700);--dsw-alias-label-tertiary:var(--dsw-static-neutral-bluish-600);--dsw-alias-label-caption:var(--dsw-static-neutral-bluish-400);
   --dsw-alias-border-l1:rgba(0,0,0,.1);--dsw-alias-border-l2:rgba(0,0,0,.16);--dsw-alias-border-l3:rgba(0,0,0,.24);
-  --dsw-alias-bg-layer-1:#ffffff;--dsw-alias-bg-layer-2:#f4f4fa;--dsw-alias-brand-primary:#7e0ee4;
+  --dsw-alias-bg-layer-1:#ffffff;--dsw-alias-bg-layer-2:#eef1fa;--dsw-alias-brand-primary:#2446e0;
   --dsw-radius-xl:14px;
 }
 body[data-ds-dark-theme]{
   --dsw-alias-label-primary:var(--dsw-static-neutral-bluish-50);--dsw-alias-label-secondary:var(--dsw-static-neutral-bluish-300);--dsw-alias-label-tertiary:var(--dsw-static-neutral-bluish-400);--dsw-alias-label-caption:var(--dsw-static-neutral-bluish-600);
   --dsw-alias-border-l1:rgba(255,255,255,.1);--dsw-alias-border-l2:rgba(255,255,255,.16);--dsw-alias-border-l3:rgba(255,255,255,.24);
-  --dsw-alias-bg-layer-1:#171827;--dsw-alias-bg-layer-2:#1f2033;--dsw-alias-brand-primary:#b06cff;
+  --dsw-alias-bg-layer-1:#111842;--dsw-alias-bg-layer-2:#172154;--dsw-alias-brand-primary:#5b7bff;
 }
 [data-shortcut-modal='settings']{
   width:880px;height:720px;display:grid;grid-template-columns:206px minmax(0,1fr);grid-template-rows:40px minmax(0,1fr);
@@ -92,7 +103,7 @@ select,input[type='text'],._stepper_x{min-width:180px;padding:6px 10px;font:inhe
 `
 
 function page(theme) {
-  return `<!doctype html><html lang="zh-CN" data-dsh-closure-skin data-dsh-closure-mood="normal" data-cl-font="mono" data-cl-cjk="dengxian" data-cl-scanlines="on">
+  return `<!doctype html><html lang="zh-CN" data-dsh-nascence-skin data-dsh-nascence-mood="normal" data-tn-font="mono" data-tn-cjk="dengxian" data-tn-scanlines="on" data-tn-starfield="on">
 <head><meta charset="utf-8"><style id="host">${HOST}</style><style id="skin">${css}</style></head>
 <body ${theme === 'dark' ? 'data-ds-dark-theme' : ''}>
 <div data-shortcut-modal="settings" class="_modal_x">
@@ -132,10 +143,11 @@ function page(theme) {
       <button class="_button_x">筛选</button>
     </div>
     </div>
-    <h2>可露希尔主题</h2>
-    <div class="clsk-page"><div class="clsk-card">
-      <div class="clsk-row"><div class="clsk-text"><div class="clsk-title">字体方案</div><div class="clsk-desc">英文 Cascadia Mono；中文默认等线。</div></div><select class="clsk-select"><option>等宽（Cascadia Mono + 中文）</option><option>像素（Fusion Pixel）</option></select></div>
-      <div class="clsk-row"><div class="clsk-text"><div class="clsk-title">扫描线</div><div class="clsk-desc">CRT 扫描线与暗角。</div></div><button class="clsk-switch is-on" aria-pressed="true"><span class="clsk-knob"></span></button></div>
+    <h2>Nascence 主题</h2>
+    <div class="tnsk-page"><div class="tnsk-card">
+      <div class="tnsk-row"><div class="tnsk-text"><div class="tnsk-title">字体方案</div><div class="tnsk-desc">英文 Cascadia Mono；中文默认等线。</div></div><select class="tnsk-select"><option>等宽（Cascadia Mono + 中文）</option><option>像素（Fusion Pixel）</option></select></div>
+      <div class="tnsk-row"><div class="tnsk-text"><div class="tnsk-title">扫描线</div><div class="tnsk-desc">柔和的 CRT 扫描线与暗角。</div></div><button class="tnsk-switch is-on" aria-pressed="true"><span class="tnsk-knob"></span></button></div>
+      <div class="tnsk-row"><div class="tnsk-text"><div class="tnsk-title">星野背景</div><div class="tnsk-desc">深空星尘点阵背景。</div></div><button class="tnsk-switch is-on" aria-pressed="true"><span class="tnsk-knob"></span></button></div>
     </div></div>
     <div class="_recentRow_x">
       <div class="_recentTile_x"><strong>dsh-roost</strong><span>把 QQ 机器人接入 DeepSeek Harness</span></div>
@@ -175,7 +187,7 @@ for (const theme of ['dark', 'light']) {
     await pageObj.waitForTimeout(120)
     await pageObj.locator('._group_x').screenshot({ path: path.join(OUT, `${prefix}-zoom-controls.png`) })
     await pageObj.locator('._switch_x').screenshot({ path: path.join(OUT, `${prefix}-zoom-switch.png`) })
-    await pageObj.locator('.clsk-card').screenshot({ path: path.join(OUT, `${prefix}-zoom-clsk.png`) })
+    await pageObj.locator('.tnsk-card').screenshot({ path: path.join(OUT, `${prefix}-zoom-tnsk.png`) })
     await pageObj.locator('._primary_x').locator('xpath=ancestor::*[contains(@class,"_card_x")]').screenshot({ path: path.join(OUT, `${prefix}-zoom-primary.png`) })
     console.log('wrote zoom shots')
     if (process.argv.includes('--verify')) {
@@ -200,7 +212,7 @@ if (process.argv.includes('--verify')) {
       framedCards: borderedCards.length,
       nestedFrames: nested.map((el) => el.className),
       switchTrack: (() => { const el = document.querySelector('[role=switch]'); return el ? { border: borderW(el), shadow: cs(el).boxShadow, size: cs(el).width + 'x' + cs(el).height } : null })(),
-      clskSwitch: (() => { const el = document.querySelector('.clsk-switch'); return el ? { border: borderW(el), shadow: cs(el).boxShadow } : null })(),
+      tnskSwitch: (() => { const el = document.querySelector('.tnsk-switch'); return el ? { border: borderW(el), shadow: cs(el).boxShadow } : null })(),
       cardRadius: (() => { const el = document.querySelector('._card_x'); return el ? cs(el).borderRadius : null })(),
       cornerShape: (() => { const el = document.querySelector('._card_x'); return el ? (cs(el).cornerShape || cs(el).getPropertyValue('corner-shape')) : null })(),
       buttonCorner: (() => { const el = document.querySelector('._cardFoot_x ._button_x'); return el ? (cs(el).borderRadius + ' / ' + (cs(el).cornerShape || 'n/a')) : null })(),
@@ -211,7 +223,7 @@ if (process.argv.includes('--verify')) {
       recentTile: (() => { const el = document.querySelector('._recentTile_x'); return el ? { radius: cs(el).borderRadius, shape: cs(el).cornerShape || 'n/a' } : null })(),
       primaryDiag: (() => {
         const el = document.querySelector('._primary_x'); if (!el) return null
-        const sel = "html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] :is(button, a):is([class*='primary' i], [class*='recharge' i], [class*='danger' i])"
+        const sel = "html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] :is(button, a):is([class*='primary' i], [class*='recharge' i], [class*='danger' i])"
         return { cls: el.className, matched: el.matches(sel), bgc: getComputedStyle(el).backgroundColor, locked: getComputedStyle(el).backgroundImage.slice(0, 40) }
       })(),
       primaryBtn: (() => { const el = document.querySelector('._primary_x'); return el ? { bg: cs(el).backgroundImage.slice(0,90), color: cs(el).color, border: cs(el).borderTopColor } : null })(),

@@ -1,21 +1,21 @@
-// dsh-closure-skin — 浏览器半边（模板：由 tools/build-client.mjs 注入素材 data URI 后生成 lib/client.js）
+// dsh-nascence-skin — 浏览器半边（模板：由 tools/build-client.mjs 注入素材 data URI 后生成 lib/client.js）
 //
-// 风格参照：
-//   · 窗框 = window_main_frame：单一蓝紫窗框 + 实心蓝色标题栏 + 淡色内容区
-//   · 深色底 = upgrade_bottom_glow：白 → 蓝紫的柔和竖向渐变
-//   · 浅色底 = window_main_bg：浅灰 → 品红的透视地面
-// 纪律：只做表现层；规则挂 html[data-dsh-closure-skin]；主题直接用宿主 body[data-ds-dark-theme]；
-//      背景画在 body 级 .cl-scene 上（z 0），#root 提到 z 1；装饰不拦点击。
+// 风格参照（Timeless Nascence）：
+//   · 深色底 = void (#0a0e24) / deep (#111842) + 钴蓝 (#2446e0) / 吸积紫 (#8c6bff) 晕光 + 可选星野点阵
+//   · 浅色底 = 银白 (#e8ecf8 / #ffffff) + 钴蓝 (#2446e0) 强调
+//   · 警示 / 徽标 / 低潮高光 = 星金 (#f5d76e)
+// 纪律：只做表现层；规则挂 html[data-dsh-nascence-skin]；主题直接用宿主 body[data-ds-dark-theme]；
+//      背景画在 body 级 .tn-scene 上（z 0），#root 提到 z 1；装饰不拦点击。
 window.__ModuleLoader__.load({
-  id: 'dsh-closure-skin',
+  id: 'dsh-nascence-skin',
   factory(require) {
     const React = require('react')
     const h = React.createElement
 
     const LOGO = '__ASSET_LOGO__'
     // 顶边居中的是菜单名；左侧品牌位才是正式名字
-    const CAPTION_BRAND = 'CLSR-TOKEN-BURNER'
-    const BRAND_NAME = 'CLOSURE HARNESS'
+    const CAPTION_BRAND = 'TMLS-EVENT-HORIZON'
+    const BRAND_NAME = 'NASCENCE HARNESS'
     // 像素图标：build-client.mjs 会把占位符替换成 data URI，CSS 里再插值
     const ICON_PLUGIN = '__ICON_PLUGIN__'
     const ICON_BOT = '__ICON_BOT__'
@@ -53,301 +53,305 @@ window.__ModuleLoader__.load({
     const ICON_PERM_FULL_LIGHT = '__ICON_PERM_FULL_LIGHT__'
 
     const CSS = `
-/* Fusion Pixel 12px（缝合像素字体）由宿主侧 /dsh-closure-skin/fonts 路由提供。
+/* Fusion Pixel 12px（缝合像素字体）由宿主侧 /dsh-nascence-skin/fonts 路由提供。
    比例版给 UI，等宽版给代码/终端；字体缺失时回退到原等宽栈。 */
 @font-face {
-  font-family: 'CLSR Pixel';
-  src: url('/dsh-closure-skin/fonts/proportional.woff2') format('woff2');
+  font-family: 'TMLS Pixel';
+  src: url('/dsh-nascence-skin/fonts/proportional.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'CLSR Pixel Mono';
-  src: url('/dsh-closure-skin/fonts/monospaced.woff2') format('woff2');
+  font-family: 'TMLS Pixel Mono';
+  src: url('/dsh-nascence-skin/fonts/monospaced.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 /* Orbitron Black：只给顶栏 caption 字标，正文不参与 */
 @font-face {
-  font-family: 'CLSR Display';
-  src: url('/dsh-closure-skin/fonts/orbitron-900.woff2') format('woff2');
+  font-family: 'TMLS Display';
+  src: url('/dsh-nascence-skin/fonts/orbitron-900.woff2') format('woff2');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 
-html[data-dsh-closure-skin] {
-  --cl-blue: #2b30b8;
-  --cl-blue-deep: #1d2180;
-  --cl-violet: #7e0ee4;
-  --cl-mist: #5b6fbf;
-  --cl-magenta: #c14169;
-  --cl-pink: #ff3ea5;
-  --cl-red: #ff2e63;
-  --cl-gold: #ffba00;
-  --cl-cyan: #35e0d0;
-  --cl-ink: #07070d;
-  --cl-accent: var(--cl-violet);
-  --cl-font: 'Cascadia Mono', 'DengXian', '等线', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
-  --cl-font-mono: 'Cascadia Mono', 'Consolas', 'DengXian', '等线', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
-  --cl-icon: #7e0ee4;
-  --cl-icon-glow: rgba(126, 14, 228, 0.55);
-  --cl-spin: #ffce2c;
-  --cl-spin-glow: rgba(255, 206, 44, 0.5);
-  --cl-px-line: rgba(136, 112, 176, 0.55);
-  --cl-px-outer: #06070f;
-  --cl-px-fill: rgba(18, 20, 42, 0.92);
-  --cl-px-fill-2: rgba(11, 13, 28, 0.96);
-  --cl-px-shadow: rgba(0, 0, 0, 0.38);
-  --cl-composer-fill: #1b1c2a;
-  --cl-composer-fill-2: #14151f;
-  --cl-composer-add-glow: rgba(126, 14, 228, 0.5);
-  --cl-tool-line: rgba(214, 178, 64, 0.5);
-  --cl-tool-glow: rgba(214, 178, 64, 0.12);
-  --cl-run-line: rgba(120, 196, 210, 0.45);
-  --cl-run-glow: rgba(120, 196, 210, 0.12);
-  --cl-retro-window-border: rgba(126, 14, 228, 0.72);
-  --cl-retro-window-surface: linear-gradient(180deg, rgba(20, 22, 48, 0.98), rgba(9, 10, 22, 0.99));
-  --cl-retro-titlebar:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 8px),
-    linear-gradient(180deg, #3a3fd8 0%, #2b30b8 55%, #1d2180 100%);
-  --cl-retro-nav-surface:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #1c0d2e 0%, #241137 45%, #10102a 100%);
-  --cl-retro-content-surface:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #1b0b2c 0%, #2a1038 32%, #15183f 68%, #080a18 100%);
-  --cl-retro-card-border: rgba(190, 80, 140, 0.32);
-  --cl-retro-card-top: #9c3b74;
-  --cl-retro-card-surface:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, rgba(190, 80, 140, 0.14), rgba(60, 54, 140, 0.12));
-  --cl-retro-card-shadow:
-    inset 0 0 0 1px rgba(53, 224, 208, 0.12),
-    3px 3px 0 rgba(0, 0, 0, 0.38);
-  /* 选中语言：列表选中行 / 导航单元格 / 页签 / 浮层高亮项共用一套色 */
-  --cl-sel-edge: rgba(53, 224, 208, 0.7);
-  --cl-sel-surface:
-    repeating-linear-gradient(180deg, rgba(53, 224, 208, 0.08) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, rgba(58, 63, 216, 0.55), rgba(29, 33, 128, 0.5));
-  --cl-sel-ink: #e6fdff;
-  --cl-sel-ink-soft: #8fe9f0;
-  --cl-sel-sheen: rgba(126, 14, 228, 0.18);
-  --cl-sel-shadow:
-    0 0 0 1px #05060f,
-    0 0 14px rgba(53, 224, 208, 0.28),
-    inset 0 0 14px rgba(53, 224, 208, 0.1);
-  /* 轮次导航条刻度：深色用青，浅色用紫 */
-  --cl-turn-ink: #35e0d0;
-  --cl-turn-ink-glow: rgba(53, 224, 208, 0.45);
-  /* 输入框光标：深色比刻度再暗一档，浅色保持紫 */
-  --cl-caret-ink: #23b3a6;
+html[data-dsh-nascence-skin] {
+  --tn-void: #0a0e24;
+  --tn-deep: #111842;
+  --tn-blue: #2446e0;
+  --tn-blue-deep: #162d9e;
+  --tn-blue-hi: #5b7bff;
+  --tn-violet: #8c6bff;
+  --tn-silver: #e8ecf8;
+  --tn-mist: #6e83c7;
+  --tn-magenta: #8c6bff;
+  --tn-pink: #5b7bff;
+  --tn-red: #f05d7a;
+  --tn-gold: #f5d76e;
+  --tn-cyan: #5b7bff;
+  --tn-ink: #141a3a;
+  --tn-accent: var(--tn-blue);
+  --tn-font: 'Cascadia Mono', 'DengXian', '等线', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
+  --tn-font-mono: 'Cascadia Mono', 'Consolas', 'DengXian', '等线', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
+  --tn-icon: #e8ecf8;
+  --tn-icon-glow: rgba(91, 123, 255, 0.55);
+  --tn-spin: #f5d76e;
+  --tn-spin-glow: rgba(245, 215, 110, 0.52);
+  --tn-px-line: rgba(91, 123, 255, 0.52);
+  --tn-px-outer: #0a0e24;
+  --tn-px-fill: rgba(17, 24, 66, 0.92);
+  --tn-px-fill-2: rgba(10, 14, 36, 0.96);
+  --tn-px-shadow: rgba(10, 14, 36, 0.52);
+  --tn-composer-fill: #111842;
+  --tn-composer-fill-2: #0c1233;
+  --tn-composer-add-glow: rgba(91, 123, 255, 0.5);
+  --tn-tool-line: rgba(245, 215, 110, 0.55);
+  --tn-tool-glow: rgba(245, 215, 110, 0.14);
+  --tn-run-line: rgba(140, 107, 255, 0.5);
+  --tn-run-glow: rgba(140, 107, 255, 0.16);
+  --tn-retro-window-border: rgba(91, 123, 255, 0.68);
+  --tn-retro-window-surface: linear-gradient(180deg, rgba(17, 24, 66, 0.98), rgba(10, 14, 36, 0.99));
+  --tn-retro-titlebar:
+    repeating-linear-gradient(90deg, rgba(232, 236, 248, 0.06) 0 2px, transparent 2px 8px),
+    linear-gradient(180deg, #3c5eff 0%, #2446e0 55%, #162d9e 100%);
+  --tn-retro-nav-surface:
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #111842 0%, #0e1438 50%, #0a0e24 100%);
+  --tn-retro-content-surface:
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #111842 0%, #141c4a 36%, #0d1336 72%, #0a0e24 100%);
+  --tn-retro-card-border: rgba(91, 123, 255, 0.34);
+  --tn-retro-card-top: #5b7bff;
+  --tn-retro-card-surface:
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(36, 70, 224, 0.16), rgba(140, 107, 255, 0.1));
+  --tn-retro-card-shadow:
+    inset 0 0 0 1px rgba(140, 107, 255, 0.18),
+    3px 3px 0 rgba(10, 14, 36, 0.48);
+  /* 选中语言：列表选中行 / 导航单元格 / 页签 / 浮层高亮项共用一套钴蓝+星银色 */
+  --tn-sel-edge: rgba(91, 123, 255, 0.82);
+  --tn-sel-surface:
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.06) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(59, 93, 255, 0.72), rgba(36, 70, 224, 0.72) 55%, rgba(22, 45, 158, 0.78) 100%);
+  --tn-sel-ink: #e8ecf8;
+  --tn-sel-ink-soft: #b6c4f6;
+  --tn-sel-sheen: rgba(140, 107, 255, 0.2);
+  --tn-sel-shadow:
+    0 0 0 1px #0a0e24,
+    0 0 14px rgba(91, 123, 255, 0.32),
+    inset 0 0 14px rgba(140, 107, 255, 0.14);
+  /* 轮次导航条刻度：深色用星金，浅色用钴蓝 */
+  --tn-turn-ink: #f5d76e;
+  --tn-turn-ink-glow: rgba(245, 215, 110, 0.45);
+  /* 输入框光标：深色用钴蓝高亮，浅色用钴蓝 */
+  --tn-caret-ink: #5b7bff;
 }
 
-/* 字体方案由设置页切换：data-cl-cjk / data-cl-font */
-html[data-dsh-closure-skin][data-cl-cjk='yahei'] {
-  --cl-font: 'Cascadia Mono', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
-  --cl-font-mono: 'Cascadia Mono', 'Consolas', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
+/* 字体方案由设置页切换：data-tn-cjk / data-tn-font */
+html[data-dsh-nascence-skin][data-tn-cjk='yahei'] {
+  --tn-font: 'Cascadia Mono', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
+  --tn-font-mono: 'Cascadia Mono', 'Consolas', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
 }
-html[data-dsh-closure-skin][data-cl-font='system'] {
-  --cl-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --cl-font-mono: 'SF Mono', 'Cascadia Mono', 'Consolas', 'Microsoft YaHei UI', 'Microsoft YaHei', monospace;
+html[data-dsh-nascence-skin][data-tn-font='system'] {
+  --tn-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --tn-font-mono: 'SF Mono', 'Cascadia Mono', 'Consolas', 'Microsoft YaHei UI', 'Microsoft YaHei', monospace;
 }
-html[data-dsh-closure-skin][data-cl-font='pixel'] {
-  --cl-font: 'CLSR Pixel', 'Cascadia Mono', 'JetBrains Mono', Consolas, 'Microsoft YaHei', ui-monospace, monospace;
-  --cl-font-mono: 'CLSR Pixel Mono', 'Cascadia Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
+html[data-dsh-nascence-skin][data-tn-font='pixel'] {
+  --tn-font: 'TMLS Pixel', 'Cascadia Mono', 'JetBrains Mono', Consolas, 'Microsoft YaHei', ui-monospace, monospace;
+  --tn-font-mono: 'TMLS Pixel Mono', 'Cascadia Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
 }
 
-/* ———— 底色/表面：交给 .cl-scene 画，这里只把宿主表面调成半透明 ———— */
-/* 深色：单一蓝紫，底是 upgrade_bottom_glow 那种柔和渐变 */
-html[data-dsh-closure-skin] body[data-ds-dark-theme] {
+/* ———— 底色/表面：交给 .tn-scene 画，这里只把宿主表面调成半透明 ———— */
+/* 深色：Void (#0a0e24) / Deep (#111842) + 钴蓝与吸积紫边框 */
+html[data-dsh-nascence-skin] body[data-ds-dark-theme] {
   --dsw-alias-bg-base: transparent;
-  --dsw-alias-bg-layer-1: rgba(16, 18, 39, 0.78);
-  --dsw-alias-bg-layer-2: rgba(21, 24, 56, 0.84);
-  --dsw-alias-bg-overlay: rgba(14, 16, 32, 0.94);
-  --dsw-specific-sidebar-fill: rgba(12, 14, 30, 0.86);
-  --dsw-specific-input-major: rgba(18, 20, 42, 0.92);
-  --dsw-alias-border-l1: rgba(126, 14, 228, 0.24);
-  /* —— 控件表面：替换宿主默认的灰/橄榄灰 —— */
-  --dsw-alias-bg-layer-3: rgba(26, 29, 64, 0.88);
-  --dsw-alias-bg-module-platform: rgba(20, 22, 48, 0.9);
-  --dsw-alias-bg-multi-select: rgba(24, 26, 56, 0.9);
-  --dsw-alias-card-fill: rgba(22, 24, 52, 0.9);
-  --dsw-alias-card-fill-hover: rgba(30, 32, 68, 0.92);
-  --dsw-alias-card-tile-fill: rgba(255, 255, 255, 0.04);
-  --dsw-specific-selector: rgba(30, 32, 70, 0.92);
-  --dsw-specific-menu: rgba(18, 20, 44, 0.96);
-  --dsw-specific-tip: rgba(20, 22, 48, 0.96);
-  --dsw-alias-menu-group-header-fill: rgba(24, 26, 56, 0.95);
-  --dsw-alias-button-elevated-fill: rgba(34, 36, 78, 0.92);
-  --dsw-alias-button-floating-fill: rgba(28, 30, 64, 0.94);
-  --dsw-alias-button-floating-hover: rgba(40, 42, 90, 0.96);
-  --dsw-alias-button-ghost-active-fill: rgba(126, 14, 228, 0.2);
-  --dsw-alias-button-ghost-active-hover: rgba(126, 14, 228, 0.3);
-  --dsw-alias-button-ghost-active-border: rgba(126, 14, 228, 0.42);
-  --dsw-alias-button-tool-bar-fill: rgba(30, 32, 70, 0.6);
-  --dsw-alias-button-tool-bar-hover: rgba(42, 44, 90, 0.72);
-  --dsw-alias-interactive-bg-hover: rgba(126, 14, 228, 0.12);
-  --dsw-alias-interactive-bg-active: rgba(126, 14, 228, 0.2);
-  --dsw-alias-interactive-bg-hover-accent: rgba(126, 14, 228, 0.2);
-  --dsw-alias-interactive-bg-hover-solid: rgba(36, 38, 82, 0.9);
-  --dsw-alias-border-l2: rgba(126, 14, 228, 0.32);
-  --dsw-alias-border-l3: rgba(126, 14, 228, 0.42);
-  --dsw-alias-switch-thumb: #f4f0ff;
-  --dsw-alias-hovercard-bg: rgba(16, 18, 40, 0.96);
-  --dsw-alias-tooltip-bg: rgba(20, 22, 48, 0.97);
-  --dsw-alias-toast-bg: rgba(24, 26, 56, 0.97);
-  --cl-surface-strong: #0d0f20;
-  --cl-icon: #ffffff;
-  --cl-icon-glow: rgba(255, 255, 255, 0.75);
+  --dsw-alias-bg-layer-1: rgba(17, 24, 66, 0.8);
+  --dsw-alias-bg-layer-2: rgba(21, 30, 80, 0.86);
+  --dsw-alias-bg-overlay: rgba(10, 14, 36, 0.95);
+  --dsw-specific-sidebar-fill: rgba(12, 17, 46, 0.88);
+  --dsw-specific-input-major: rgba(17, 24, 66, 0.92);
+  --dsw-alias-border-l1: rgba(91, 123, 255, 0.24);
+  /* —— 控件表面 —— */
+  --dsw-alias-bg-layer-3: rgba(24, 35, 92, 0.88);
+  --dsw-alias-bg-module-platform: rgba(17, 24, 66, 0.92);
+  --dsw-alias-bg-multi-select: rgba(20, 29, 78, 0.9);
+  --dsw-alias-card-fill: rgba(17, 24, 66, 0.9);
+  --dsw-alias-card-fill-hover: rgba(24, 35, 92, 0.94);
+  --dsw-alias-card-tile-fill: rgba(232, 236, 248, 0.04);
+  --dsw-specific-selector: rgba(22, 32, 86, 0.92);
+  --dsw-specific-menu: rgba(13, 19, 52, 0.97);
+  --dsw-specific-tip: rgba(17, 24, 66, 0.97);
+  --dsw-alias-menu-group-header-fill: rgba(20, 29, 78, 0.95);
+  --dsw-alias-button-elevated-fill: rgba(26, 39, 102, 0.92);
+  --dsw-alias-button-floating-fill: rgba(21, 31, 84, 0.94);
+  --dsw-alias-button-floating-hover: rgba(32, 48, 126, 0.96);
+  --dsw-alias-button-ghost-active-fill: rgba(36, 70, 224, 0.24);
+  --dsw-alias-button-ghost-active-hover: rgba(91, 123, 255, 0.32);
+  --dsw-alias-button-ghost-active-border: rgba(91, 123, 255, 0.5);
+  --dsw-alias-button-tool-bar-fill: rgba(22, 32, 86, 0.62);
+  --dsw-alias-button-tool-bar-hover: rgba(36, 70, 224, 0.45);
+  --dsw-alias-interactive-bg-hover: rgba(91, 123, 255, 0.14);
+  --dsw-alias-interactive-bg-active: rgba(36, 70, 224, 0.24);
+  --dsw-alias-interactive-bg-hover-accent: rgba(140, 107, 255, 0.22);
+  --dsw-alias-interactive-bg-hover-solid: rgba(28, 42, 110, 0.92);
+  --dsw-alias-border-l2: rgba(91, 123, 255, 0.34);
+  --dsw-alias-border-l3: rgba(91, 123, 255, 0.48);
+  --dsw-alias-border-selected: #5b7bff;
+  --dsw-alias-switch-thumb: #e8ecf8;
+  --dsw-alias-hovercard-bg: rgba(12, 17, 46, 0.96);
+  --dsw-alias-tooltip-bg: rgba(17, 24, 66, 0.97);
+  --dsw-alias-toast-bg: rgba(20, 29, 78, 0.97);
+  --tn-surface-strong: #0a0e24;
+  --tn-icon: #e8ecf8;
+  --tn-icon-glow: rgba(91, 123, 255, 0.72);
 }
 
-/* 浅色：window_main_bg 的浅灰 → 品红地面 */
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) {
+/* 浅色：Silver (#e8ecf8) / 白色面板 + Cobalt (#2446e0) 强调 */
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) {
   --dsw-alias-bg-base: transparent;
-  --dsw-alias-bg-layer-1: rgba(245, 242, 252, 0.86);
-  --dsw-alias-bg-layer-2: rgba(236, 231, 248, 0.9);
-  --dsw-alias-bg-overlay: rgba(255, 255, 255, 0.96);
-  --dsw-specific-sidebar-fill: rgba(232, 232, 239, 0.9);
-  --dsw-specific-input-major: rgba(255, 255, 255, 0.88);
-  --dsw-alias-border-l1: rgba(43, 48, 184, 0.2);
-  /* —— 控件表面：替换宿主默认的灰/橄榄灰 —— */
-  --dsw-alias-bg-layer-3: rgba(238, 233, 250, 0.92);
-  --dsw-alias-bg-module-platform: rgba(246, 242, 252, 0.92);
-  --dsw-alias-bg-multi-select: rgba(244, 240, 252, 0.92);
-  --dsw-alias-card-fill: rgba(255, 255, 255, 0.88);
-  --dsw-alias-card-fill-hover: rgba(255, 255, 255, 0.96);
-  --dsw-alias-card-tile-fill: rgba(255, 255, 255, 0.5);
-  --dsw-specific-selector: rgba(255, 255, 255, 0.9);
-  --dsw-specific-menu: rgba(253, 251, 255, 0.96);
-  --dsw-specific-tip: rgba(255, 255, 255, 0.96);
-  --dsw-alias-menu-group-header-fill: rgba(250, 247, 255, 0.95);
-  --dsw-alias-button-elevated-fill: rgba(255, 255, 255, 0.9);
-  --dsw-alias-button-floating-fill: rgba(255, 255, 255, 0.94);
-  --dsw-alias-button-floating-hover: rgba(250, 246, 255, 0.97);
-  --dsw-alias-button-ghost-active-fill: rgba(126, 14, 228, 0.1);
-  --dsw-alias-button-ghost-active-hover: rgba(126, 14, 228, 0.16);
-  --dsw-alias-button-ghost-active-border: rgba(126, 14, 228, 0.24);
-  --dsw-alias-button-tool-bar-fill: rgba(255, 255, 255, 0.55);
-  --dsw-alias-button-tool-bar-hover: rgba(250, 246, 255, 0.75);
-  --dsw-alias-interactive-bg-hover: rgba(126, 14, 228, 0.07);
-  --dsw-alias-interactive-bg-active: rgba(126, 14, 228, 0.12);
-  --dsw-alias-interactive-bg-hover-accent: rgba(126, 14, 228, 0.12);
-  --dsw-alias-interactive-bg-hover-solid: rgba(244, 240, 252, 0.9);
-  --dsw-alias-border-l2: rgba(43, 48, 184, 0.24);
-  --dsw-alias-border-l3: rgba(43, 48, 184, 0.32);
+  --dsw-alias-bg-layer-1: rgba(244, 246, 252, 0.88);
+  --dsw-alias-bg-layer-2: rgba(232, 236, 248, 0.92);
+  --dsw-alias-bg-overlay: rgba(255, 255, 255, 0.97);
+  --dsw-specific-sidebar-fill: rgba(232, 236, 248, 0.92);
+  --dsw-specific-input-major: rgba(255, 255, 255, 0.92);
+  --dsw-alias-border-l1: rgba(36, 70, 224, 0.18);
+  /* —— 控件表面 —— */
+  --dsw-alias-bg-layer-3: rgba(232, 236, 248, 0.94);
+  --dsw-alias-bg-module-platform: rgba(245, 247, 253, 0.94);
+  --dsw-alias-bg-multi-select: rgba(240, 244, 252, 0.94);
+  --dsw-alias-card-fill: rgba(255, 255, 255, 0.92);
+  --dsw-alias-card-fill-hover: rgba(255, 255, 255, 0.98);
+  --dsw-alias-card-tile-fill: rgba(232, 236, 248, 0.55);
+  --dsw-specific-selector: rgba(255, 255, 255, 0.94);
+  --dsw-specific-menu: rgba(250, 251, 255, 0.98);
+  --dsw-specific-tip: rgba(255, 255, 255, 0.98);
+  --dsw-alias-menu-group-header-fill: rgba(244, 246, 252, 0.96);
+  --dsw-alias-button-elevated-fill: rgba(255, 255, 255, 0.92);
+  --dsw-alias-button-floating-fill: rgba(255, 255, 255, 0.96);
+  --dsw-alias-button-floating-hover: rgba(238, 242, 253, 0.98);
+  --dsw-alias-button-ghost-active-fill: rgba(36, 70, 224, 0.1);
+  --dsw-alias-button-ghost-active-hover: rgba(36, 70, 224, 0.16);
+  --dsw-alias-button-ghost-active-border: rgba(36, 70, 224, 0.28);
+  --dsw-alias-button-tool-bar-fill: rgba(255, 255, 255, 0.65);
+  --dsw-alias-button-tool-bar-hover: rgba(232, 236, 248, 0.85);
+  --dsw-alias-interactive-bg-hover: rgba(36, 70, 224, 0.08);
+  --dsw-alias-interactive-bg-active: rgba(36, 70, 224, 0.14);
+  --dsw-alias-interactive-bg-hover-accent: rgba(140, 107, 255, 0.14);
+  --dsw-alias-interactive-bg-hover-solid: rgba(232, 236, 248, 0.94);
+  --dsw-alias-border-l2: rgba(36, 70, 224, 0.24);
+  --dsw-alias-border-l3: rgba(36, 70, 224, 0.36);
+  --dsw-alias-border-selected: #2446e0;
   --dsw-alias-switch-thumb: #ffffff;
-  --dsw-alias-hovercard-bg: rgba(255, 255, 255, 0.97);
+  --dsw-alias-hovercard-bg: rgba(255, 255, 255, 0.98);
   --dsw-alias-tooltip-bg: rgba(255, 255, 255, 0.98);
-  --dsw-alias-toast-bg: rgba(250, 247, 255, 0.98);
-  --cl-surface-strong: #f2f2f6;
-  /* 浅色图标用淡紫，避免深紫发黑 */
-  --cl-icon: #a678f0;
-  --cl-icon-glow: rgba(166, 120, 240, 0.42);
-  /* 浅色底上成功色（已登录文字/绿点）要压深，否则 #35e0d0 太亮 */
-  --cl-cyan: #0f7d72;
-  /* 浅色底上黄色要压深一点才显眼 */
-  --cl-spin: #c98a00;
-  --cl-spin-glow: rgba(150, 90, 0, 0.5);
-  --cl-px-line: rgba(114, 94, 146, 0.42);
-  --cl-px-outer: rgba(43, 48, 184, 0.18);
-  --cl-px-fill: rgba(255, 255, 255, 0.9);
-  --cl-px-fill-2: rgba(246, 243, 253, 0.95);
-  --cl-px-shadow: rgba(43, 48, 184, 0.14);
-  --cl-composer-fill: #ffffff;
-  --cl-composer-fill-2: #f5f1fb;
-  --cl-composer-add-glow: rgba(126, 14, 228, 0.4);
-  --cl-tool-line: rgba(160, 120, 20, 0.42);
-  --cl-tool-glow: rgba(160, 120, 20, 0.1);
-  --cl-run-line: rgba(70, 130, 145, 0.42);
-  --cl-run-glow: rgba(70, 130, 145, 0.1);
-  --cl-retro-window-border: rgba(126, 14, 228, 0.45);
-  --cl-retro-window-surface: linear-gradient(180deg, rgba(251, 247, 255, 0.99), rgba(241, 236, 250, 0.99));
-  --cl-retro-nav-surface:
-    repeating-linear-gradient(180deg, rgba(120, 20, 90, 0.03) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #f5e9fb, #eadcf7);
-  --cl-retro-content-surface:
-    repeating-linear-gradient(180deg, rgba(120, 20, 90, 0.035) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #ffe6f3 0%, #eadcff 45%, #d9e6ff 100%);
-  --cl-retro-card-border: rgba(176, 24, 106, 0.28);
-  --cl-retro-card-top: #d62c84;
-  --cl-retro-card-surface:
-    repeating-linear-gradient(180deg, rgba(120, 20, 90, 0.03) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(246, 236, 255, 0.72));
-  --cl-retro-card-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
-    3px 3px 0 rgba(80, 20, 60, 0.12);
-  --cl-sel-edge: rgba(53, 160, 208, 0.5);
-  --cl-sel-surface:
-    repeating-linear-gradient(180deg, rgba(53, 160, 208, 0.06) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #d7e8ff 0%, #c3dbff 55%, #aecdf7 100%);
-  --cl-sel-ink: #12305f;
-  --cl-sel-ink-soft: #2f5a8f;
-  --cl-sel-sheen: rgba(176, 24, 106, 0.12);
-  --cl-sel-shadow:
-    0 0 0 1px rgba(43, 48, 184, 0.12),
-    0 0 12px rgba(53, 160, 208, 0.18),
-    inset 0 0 12px rgba(53, 160, 208, 0.06);
-  --cl-turn-ink: #7e0ee4;
-  --cl-turn-ink-glow: rgba(126, 14, 228, 0.35);
-  --cl-caret-ink: #7e0ee4;
+  --dsw-alias-toast-bg: rgba(244, 246, 252, 0.98);
+  --tn-surface-strong: #eef1fa;
+  --tn-icon: #2446e0;
+  --tn-icon-glow: rgba(36, 70, 224, 0.35);
+  --tn-cyan: #2446e0;
+  --tn-gold: #b8860b;
+  --tn-spin: #c4900a;
+  --tn-spin-glow: rgba(196, 144, 10, 0.42);
+  --tn-px-line: rgba(36, 70, 224, 0.38);
+  --tn-px-outer: rgba(20, 26, 58, 0.16);
+  --tn-px-fill: rgba(255, 255, 255, 0.94);
+  --tn-px-fill-2: rgba(244, 246, 252, 0.96);
+  --tn-px-shadow: rgba(20, 26, 58, 0.14);
+  --tn-composer-fill: #ffffff;
+  --tn-composer-fill-2: #f2f5fc;
+  --tn-composer-add-glow: rgba(36, 70, 224, 0.35);
+  --tn-tool-line: rgba(184, 134, 11, 0.45);
+  --tn-tool-glow: rgba(245, 215, 110, 0.16);
+  --tn-run-line: rgba(107, 76, 230, 0.4);
+  --tn-run-glow: rgba(140, 107, 255, 0.12);
+  --tn-retro-window-border: rgba(36, 70, 224, 0.42);
+  --tn-retro-window-surface: linear-gradient(180deg, rgba(252, 253, 255, 0.99), rgba(238, 242, 252, 0.99));
+  --tn-retro-nav-surface:
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #eff2fb, #e5eaf8);
+  --tn-retro-content-surface:
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f9fafe 0%, #eef2fb 52%, #e6ecfa 100%);
+  --tn-retro-card-border: rgba(36, 70, 224, 0.24);
+  --tn-retro-card-top: #2446e0;
+  --tn-retro-card-surface:
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.02) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(238, 242, 252, 0.82));
+  --tn-retro-card-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    3px 3px 0 rgba(20, 26, 58, 0.1);
+  --tn-sel-edge: rgba(36, 70, 224, 0.65);
+  --tn-sel-surface:
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #dce5ff 0%, #cad8ff 55%, #b8cbff 100%);
+  --tn-sel-ink: #141a3a;
+  --tn-sel-ink-soft: #2a4099;
+  --tn-sel-sheen: rgba(36, 70, 224, 0.12);
+  --tn-sel-shadow:
+    0 0 0 1px rgba(36, 70, 224, 0.18),
+    0 0 12px rgba(91, 123, 255, 0.18),
+    inset 0 0 12px rgba(91, 123, 255, 0.08);
+  --tn-turn-ink: #2446e0;
+  --tn-turn-ink-glow: rgba(36, 70, 224, 0.35);
+  --tn-caret-ink: #2446e0;
 }
 
 /* 对话框/设置页的底不能被 base: transparent 穿透 */
-html[data-dsh-closure-skin] :is(dialog, [role='dialog'], [role='alertdialog']) {
-  --dsw-alias-bg-base: var(--cl-surface-strong);
+html[data-dsh-nascence-skin] :is(dialog, [role='dialog'], [role='alertdialog']) {
+  --dsw-alias-bg-base: var(--tn-surface-strong);
 }
 
 /* 宿主部分抽屉/浮层在深色主题下仍是浅底，文字却继承成浅色 → 对比不足。
    统一复用语言下拉那套深色浮层：
    1) 原生 <select> 用 color-scheme: dark 让系统弹出列表也变深，option 颜色对齐；
    2) listbox / menu / tooltip 这类自定义浮层直接用皮肤的浮层底与主文字色。 */
-html[data-dsh-closure-skin] body[data-ds-dark-theme] select {
+html[data-dsh-nascence-skin] body[data-ds-dark-theme] select {
   color-scheme: dark;
 }
-html[data-dsh-closure-skin] body[data-ds-dark-theme] option,
-html[data-dsh-closure-skin] body[data-ds-dark-theme] optgroup {
+html[data-dsh-nascence-skin] body[data-ds-dark-theme] option,
+html[data-dsh-nascence-skin] body[data-ds-dark-theme] optgroup {
   background-color: var(--dsw-alias-bg-overlay) !important;
   color: var(--dsw-alias-label-primary) !important;
 }
-html[data-dsh-closure-skin] body[data-ds-dark-theme] :is([role='listbox'], [role='menu'], [role='tooltip']) {
+html[data-dsh-nascence-skin] body[data-ds-dark-theme] :is([role='listbox'], [role='menu'], [role='tooltip']) {
   background-color: var(--dsw-alias-bg-overlay) !important;
   color: var(--dsw-alias-label-primary) !important;
 }
-html[data-dsh-closure-skin] body[data-ds-dark-theme] :is([role='option'], [role='menuitem']) {
+html[data-dsh-nascence-skin] body[data-ds-dark-theme] :is([role='option'], [role='menuitem']) {
   color: var(--dsw-alias-label-primary) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) select {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) select {
   color-scheme: light;
 }
 
-html[data-dsh-closure-skin] body {
+html[data-dsh-nascence-skin] body {
 
-  /* —— 静态中性色阶：宿主默认是灰/橄榄灰，整族换成蓝紫灰 ——
+  /* —— 静态中性色阶：换成冷调星银-深空蓝灰 ——
      宿主组件大量直接引用 --dsw-static-neutral-*，不换会露出原生绿灰。 */
-  --dsw-static-neutral-00: #f7f5ff;
-  --dsw-static-neutral-50: #f2eefb;
-  --dsw-static-neutral-60: #efebf9;
-  --dsw-static-neutral-75: #e9e3f5;
-  --dsw-static-neutral-100: #e0d8ef;
-  --dsw-static-neutral-150: #d5cbe7;
-  --dsw-static-neutral-200: #c6b9dc;
-  --dsw-static-neutral-250: #b8a9cd;
-  --dsw-static-neutral-300: #a898be;
-  --dsw-static-neutral-400: #8e7ea8;
-  --dsw-static-neutral-500: #756791;
-  --dsw-static-neutral-550: #6a5c84;
-  --dsw-static-neutral-600: #5f5176;
-  --dsw-static-neutral-700: #4d4161;
-  --dsw-static-neutral-750: #443956;
-  --dsw-static-neutral-800: #3b314c;
-  --dsw-static-neutral-850: #332a43;
-  --dsw-static-neutral-875: #2f263e;
-  --dsw-static-neutral-900: #2a2238;
-  --dsw-static-neutral-950: #1e1929;
-  --dsw-static-neutral-1000: #120e1b;
+  --dsw-static-neutral-00: #f6f8fe;
+  --dsw-static-neutral-50: #e8ecf8;
+  --dsw-static-neutral-60: #e2e7f6;
+  --dsw-static-neutral-75: #d8dff3;
+  --dsw-static-neutral-100: #cbd4ee;
+  --dsw-static-neutral-150: #bcc8e7;
+  --dsw-static-neutral-200: #aab8dd;
+  --dsw-static-neutral-250: #97a7d2;
+  --dsw-static-neutral-300: #8596c4;
+  --dsw-static-neutral-400: #6d7fb0;
+  --dsw-static-neutral-500: #596999;
+  --dsw-static-neutral-550: #4f5e8c;
+  --dsw-static-neutral-600: #45527d;
+  --dsw-static-neutral-700: #364169;
+  --dsw-static-neutral-750: #2f385c;
+  --dsw-static-neutral-800: #262f52;
+  --dsw-static-neutral-850: #1f2747;
+  --dsw-static-neutral-875: #1a2242;
+  --dsw-static-neutral-900: #141a3a;
+  --dsw-static-neutral-950: #111842;
+  --dsw-static-neutral-1000: #0a0e24;
   --dsw-static-neutral-bluish-00: var(--dsw-static-neutral-00);
   --dsw-static-neutral-bluish-50: var(--dsw-static-neutral-50);
   --dsw-static-neutral-bluish-55: var(--dsw-static-neutral-50);
@@ -370,32 +374,32 @@ html[data-dsh-closure-skin] body {
   --dsw-static-neutral-bluish-900: var(--dsw-static-neutral-900);
   --dsw-static-neutral-bluish-950: var(--dsw-static-neutral-950);
   --dsw-static-neutral-bluish-1000: var(--dsw-static-neutral-1000);
-  --dsw-alias-brand-primary: var(--cl-accent);
-  --dsw-alias-state-business-primary: var(--cl-accent);
-  --dsw-alias-border-l2: var(--cl-blue);
-  --dsw-alias-state-error-primary: var(--cl-red);
-  --dsw-alias-state-warn-primary: var(--cl-gold);
-  --dsw-alias-state-success-primary: var(--cl-cyan);
+  --dsw-alias-brand-primary: var(--tn-accent);
+  --dsw-alias-state-business-primary: var(--tn-accent);
+  --dsw-alias-border-l2: var(--tn-blue);
+  --dsw-alias-state-error-primary: var(--tn-red);
+  --dsw-alias-state-warn-primary: var(--tn-gold);
+  --dsw-alias-state-success-primary: var(--tn-cyan);
   /* 宿主的字体入口全部改到像素字体；品牌的 Montserrat 也一并覆盖。 */
-  --dsw-font-family: var(--cl-font) !important;
-  --dsh-font-family-text: var(--cl-font) !important;
-  --dsh-font-family-text-default: var(--cl-font) !important;
-  --dsw-font-family-brand: var(--cl-font) !important;
-  --dsw-font: var(--cl-font) !important;
-  --dsw-font-mono: var(--cl-font-mono) !important;
-  --dsh-font-mono: var(--cl-font-mono) !important;
-  --ds-font-family-code: var(--cl-font-mono) !important;
-  --dsh-font-family-code: var(--cl-font-mono) !important;
-  --dsw-font-markdown-code-block: var(--cl-font-mono) !important;
-  font-family: var(--cl-font) !important;
+  --dsw-font-family: var(--tn-font) !important;
+  --dsh-font-family-text: var(--tn-font) !important;
+  --dsh-font-family-text-default: var(--tn-font) !important;
+  --dsw-font-family-brand: var(--tn-font) !important;
+  --dsw-font: var(--tn-font) !important;
+  --dsw-font-mono: var(--tn-font-mono) !important;
+  --dsh-font-mono: var(--tn-font-mono) !important;
+  --ds-font-family-code: var(--tn-font-mono) !important;
+  --dsh-font-family-code: var(--tn-font-mono) !important;
+  --dsw-font-markdown-code-block: var(--tn-font-mono) !important;
+  font-family: var(--tn-font) !important;
   letter-spacing: 0.012em;
 }
 
 /* 主色（紫底）按钮：文字与图标统一白色 —— 插件页的「添加插件」等都走这一条 */
-html[data-dsh-closure-skin] :is(button, a)[class*='_primary'] {
+html[data-dsh-nascence-skin] :is(button, a)[class*='_primary'] {
   color: #ffffff !important;
 }
-html[data-dsh-closure-skin] :is(button, a)[class*='_primary'] :is(svg, span, path) {
+html[data-dsh-nascence-skin] :is(button, a)[class*='_primary'] :is(svg, span, path) {
   color: #ffffff !important;
   fill: currentColor;
 }
@@ -403,105 +407,129 @@ html[data-dsh-closure-skin] :is(button, a)[class*='_primary'] :is(svg, span, pat
 /* 字体兜底：宿主大部分组件读 --dsw-font-family / --ds-font-family-code，
    已经在 body 上改掉；剩下的表单控件和代码类组件再显式接管。
    不要用 body * 的 !important 通配，否则会把宿主用代码变量声明的块也改成比例字体。 */
-html[data-dsh-closure-skin] :is(button, input, textarea, select, option) {
-  font-family: var(--cl-font) !important;
+html[data-dsh-nascence-skin] :is(button, input, textarea, select, option) {
+  font-family: var(--tn-font) !important;
 }
-html[data-dsh-closure-skin] :is(code, pre, kbd, samp),
-html[data-dsh-closure-skin] :is(code, pre, kbd, samp) :where(*),
-html[data-dsh-closure-skin] :is([data-terminal], .xterm, .monaco-editor),
-html[data-dsh-closure-skin] :is([data-terminal], .xterm, .monaco-editor) :where(*),
-html[data-dsh-closure-skin] :is([class*='codeBlock'], [class*='CodeBlock'], [class*='inlineCode'], [class*='mono'], [class*='Mono'], [class*='json'], [class*='Json']) {
-  font-family: var(--cl-font-mono) !important;
+html[data-dsh-nascence-skin] :is(code, pre, kbd, samp),
+html[data-dsh-nascence-skin] :is(code, pre, kbd, samp) :where(*),
+html[data-dsh-nascence-skin] :is([data-terminal], .xterm, .monaco-editor),
+html[data-dsh-nascence-skin] :is([data-terminal], .xterm, .monaco-editor) :where(*),
+html[data-dsh-nascence-skin] :is([class*='codeBlock'], [class*='CodeBlock'], [class*='inlineCode'], [class*='mono'], [class*='Mono'], [class*='json'], [class*='Json']) {
+  font-family: var(--tn-font-mono) !important;
 }
 
 /* ———— 背景场景层：body 级 fixed、z 0，位于 #root 之下 ———— */
-html[data-dsh-closure-skin] .cl-scene {
+html[data-dsh-nascence-skin] .tn-scene {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #0a0b16;
+  background-color: #0a0e24;
   background-image:
-    radial-gradient(140% 90% at 50% 112%, rgba(66, 58, 216, 0.2) 0%, rgba(66, 58, 216, 0) 68%),
-    radial-gradient(90% 65% at 82% 8%, rgba(126, 14, 228, 0.09) 0%, rgba(126, 14, 228, 0) 70%),
-    linear-gradient(180deg, rgba(22, 24, 52, 0.28) 0%, rgba(10, 11, 22, 0) 52%, rgba(8, 8, 16, 0.22) 100%);
+    radial-gradient(135% 88% at 50% 114%, rgba(36, 70, 224, 0.26) 0%, rgba(36, 70, 224, 0) 68%),
+    radial-gradient(85% 60% at 84% 10%, rgba(140, 107, 255, 0.14) 0%, rgba(140, 107, 255, 0) 70%),
+    radial-gradient(55% 45% at 14% 22%, rgba(91, 123, 255, 0.1) 0%, rgba(91, 123, 255, 0) 72%),
+    linear-gradient(180deg, rgba(17, 24, 66, 0.42) 0%, rgba(10, 14, 36, 0) 54%, rgba(10, 14, 36, 0.32) 100%);
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .cl-scene {
-  background-color: #f2f2f7;
+/* 可选星野背景：三层错位 radial-gradient 点阵（默认开启，设置页可关） */
+html[data-dsh-nascence-skin] .tn-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image:
-    radial-gradient(140% 90% at 50% 112%, rgba(214, 71, 189, 0.13) 0%, rgba(214, 71, 189, 0) 68%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(242, 242, 247, 0) 55%, rgba(228, 228, 238, 0.55) 100%);
+    radial-gradient(1px 1px at 23px 37px, rgba(232, 236, 248, 0.42) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 118px 92px, rgba(245, 215, 110, 0.34) 50%, transparent 100%),
+    radial-gradient(1px 1px at 194px 154px, rgba(91, 123, 255, 0.36) 50%, transparent 100%),
+    radial-gradient(1px 1px at 67px 176px, rgba(232, 236, 248, 0.28) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 261px 58px, rgba(140, 107, 255, 0.3) 50%, transparent 100%);
+  background-size: 211px 211px, 293px 293px, 251px 251px, 173px 173px, 337px 337px;
+  opacity: 0.72;
+}
+html[data-dsh-nascence-skin][data-tn-starfield='off'] .tn-scene::before {
+  display: none;
+}
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .tn-scene {
+  background-color: #eef1fa;
+  background-image:
+    radial-gradient(135% 88% at 50% 114%, rgba(36, 70, 224, 0.1) 0%, rgba(36, 70, 224, 0) 68%),
+    radial-gradient(80% 58% at 84% 10%, rgba(140, 107, 255, 0.09) 0%, rgba(140, 107, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(238, 241, 250, 0) 56%, rgba(224, 230, 247, 0.55) 100%);
+}
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .tn-scene::before {
+  background-image:
+    radial-gradient(1px 1px at 23px 37px, rgba(36, 70, 224, 0.22) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 118px 92px, rgba(184, 134, 11, 0.22) 50%, transparent 100%),
+    radial-gradient(1px 1px at 194px 154px, rgba(140, 107, 255, 0.2) 50%, transparent 100%),
+    radial-gradient(1px 1px at 67px 176px, rgba(36, 70, 224, 0.14) 50%, transparent 100%);
+  background-size: 211px 211px, 293px 293px, 251px 251px, 173px 173px;
+  opacity: 0.5;
 }
 
 /* ———— 让 #root 和宿主各列透出场景 ———— */
-html[data-dsh-closure-skin] [id='root'] {
+html[data-dsh-nascence-skin] [id='root'] {
   position: relative;
   z-index: 1 !important;
   background: transparent !important;
 }
 /* Windows：frame 与 centerCol 会被宿主各刷一层底色，显式还原成分层 */
-html[data-windows-titlebar][data-dsh-closure-skin] [class*='frame']:has(> [class*='centerCol']) {
+html[data-windows-titlebar][data-dsh-nascence-skin] [class*='frame']:has(> [class*='centerCol']) {
   background: transparent;
 }
-html[data-windows-titlebar][data-dsh-closure-skin] [class*='centerCol'] {
+html[data-windows-titlebar][data-dsh-nascence-skin] [class*='centerCol'] {
   background: transparent;
 }
 
-/* ———— 极轻的扫描线 + 暗角（不拦点击，低于宿主菜单 100） ———— */
-/* 扫描线 + 暗角合并成一层，少一个全屏合成层；扫描线颜色已按原 opacity .4 折算 */
-html[data-dsh-closure-skin]::after {
+/* ———— 更克制的扫描线 + 暗角（不拦点击，低于宿主菜单 100） ———— */
+html[data-dsh-nascence-skin]::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(130% 110% at 50% 0%, transparent 62%, rgba(8, 8, 16, 0.26) 100%),
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.011) 0 1px, rgba(0, 0, 0, 0.009) 1px 3px);
+    radial-gradient(130% 110% at 50% 0%, transparent 65%, rgba(10, 14, 36, 0.22) 100%),
+    repeating-linear-gradient(to bottom, rgba(232, 236, 248, 0.006) 0 1px, rgba(10, 14, 36, 0.006) 1px 3px);
 }
-html[data-dsh-closure-skin]:has(body:not([data-ds-dark-theme]))::after {
+html[data-dsh-nascence-skin]:has(body:not([data-ds-dark-theme]))::after {
   background:
-    radial-gradient(130% 110% at 50% 0%, transparent 68%, rgba(43, 48, 184, 0.1) 100%),
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.011) 0 1px, rgba(0, 0, 0, 0.009) 1px 3px);
+    radial-gradient(130% 110% at 50% 0%, transparent 70%, rgba(36, 70, 224, 0.08) 100%),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.006) 0 1px, rgba(20, 26, 58, 0.005) 1px 3px);
 }
-html[data-dsh-closure-skin][data-cl-scanlines='off']::after {
+html[data-dsh-nascence-skin][data-tn-scanlines='off']::after {
   display: none;
 }
 
-/* ———— 情绪通道：只调整蓝紫色相与顶层光晕，不做多色霓虹 ———— */
-html[data-dsh-closure-skin][data-dsh-closure-mood='sad'] { --cl-accent: #ff9a3c; }
-html[data-dsh-closure-skin][data-dsh-closure-mood='peak'] { --cl-accent: var(--cl-red); }
+/* ———— 情绪通道：星金（低余额）/ 吸积紫（潮汐高峰） ———— */
+html[data-dsh-nascence-skin][data-dsh-nascence-mood='sad'] { --tn-accent: #f5d76e; }
+html[data-dsh-nascence-skin][data-dsh-nascence-mood='peak'] { --tn-accent: #8c6bff; }
 
 /* ———— 宿主原生窗口按钮：只重新着色，几何/悬停/点击保持原生 ———— */
-/* 三个按钮是 Electron 原生 titleBarOverlay，DOM 里没有；preload 用一个隐藏探针
-   采样颜色（背景 = --dsw-specific-sidebar-fill，符号 = --dsw-alias-label-primary）。
-   直接给探针着色，再在 apply 里 dispatch 一次 head load 触发重采样。 */
-html[data-windows-titlebar][data-dsh-closure-skin] body > span[style*='--dsw-specific-sidebar-fill'] {
-  background-color: #2b30b8 !important;
-  color: #eef0ff !important;
+html[data-windows-titlebar][data-dsh-nascence-skin] body > span[style*='--dsw-specific-sidebar-fill'] {
+  background-color: #2446e0 !important;
+  color: #e8ecf8 !important;
 }
-html[data-windows-titlebar][data-dsh-closure-skin] body:not([data-ds-dark-theme]) > span[style*='--dsw-specific-sidebar-fill'] {
-  background-color: #f4f5fb !important;
-  color: #101020 !important;
+html[data-windows-titlebar][data-dsh-nascence-skin] body:not([data-ds-dark-theme]) > span[style*='--dsw-specific-sidebar-fill'] {
+  background-color: #eef1fa !important;
+  color: #141a3a !important;
 }
 /* 左上角「应用 / 编辑」在 body > [data-windows-menu] 的 open shadow root 里；
    外部只能通过继承 token 影响它。 */
-html[data-windows-titlebar][data-dsh-closure-skin] body > [data-windows-menu] {
-  --dsw-alias-label-primary: #eef0ff !important;
-  --dsw-alias-label-secondary: #c9d1e6 !important;
-  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--cl-violet) 24%, transparent) !important;
-  --dsw-alias-state-business-primary: var(--cl-violet) !important;
+html[data-windows-titlebar][data-dsh-nascence-skin] body > [data-windows-menu] {
+  --dsw-alias-label-primary: #e8ecf8 !important;
+  --dsw-alias-label-secondary: #bcc8e7 !important;
+  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--tn-blue-hi) 26%, transparent) !important;
+  --dsw-alias-state-business-primary: var(--tn-blue-hi) !important;
   font-weight: 700 !important;
 }
-html[data-windows-titlebar][data-dsh-closure-skin] body:not([data-ds-dark-theme]) > [data-windows-menu] {
-  --dsw-alias-label-primary: #101020 !important;
-  --dsw-alias-label-secondary: #3a3f5c !important;
-  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--cl-violet) 12%, transparent) !important;
+html[data-windows-titlebar][data-dsh-nascence-skin] body:not([data-ds-dark-theme]) > [data-windows-menu] {
+  --dsw-alias-label-primary: #141a3a !important;
+  --dsw-alias-label-secondary: #364169 !important;
+  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--tn-blue) 12%, transparent) !important;
 }
 
-/* ———— 顶部花纹：直接画宿主自己的 40px caption 拖拽条（frame::before），
-   不再新加覆盖层，原生按钮 / 侧栏 toggle / 应用-编辑菜单都在它之上 ———— */
-html[data-windows-titlebar][data-dsh-closure-skin] [class*='frame']:has(> [class*='centerCol'])::before {
+/* ———— 顶部花纹：直接画宿主自己的 40px caption 拖拽条（frame::before） ———— */
+html[data-windows-titlebar][data-dsh-nascence-skin] [class*='frame']:has(> [class*='centerCol'])::before {
   content: '';
   position: absolute;
   top: 0;
@@ -509,24 +537,22 @@ html[data-windows-titlebar][data-dsh-closure-skin] [class*='frame']:has(> [class
   right: 0;
   height: var(--dsh-windows-titlebar-height, 40px);
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 8px),
-    linear-gradient(to bottom, #3a3fd8 0%, var(--cl-blue) 45%, var(--cl-blue-deep) 100%);
-  border-bottom: 2px solid rgba(126, 14, 228, 0.85);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  /* 不给 z-index：这条带子必须留在「侧栏折叠按钮 / 头部的展开按钮 / 应用·编辑菜单」之下，
-     一旦抬层，按钮会被带子整个盖住——既看不见也点不到（折叠后就展不开了）。 */
+    repeating-linear-gradient(90deg, rgba(232, 236, 248, 0.08) 0 2px, transparent 2px 8px),
+    linear-gradient(to bottom, #3c5eff 0%, var(--tn-blue) 48%, var(--tn-blue-deep) 100%);
+  border-bottom: 2px solid rgba(91, 123, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(232, 236, 248, 0.28);
 }
 
-html[data-windows-titlebar][data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='frame']:has(> [class*='centerCol'])::before {
+html[data-windows-titlebar][data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='frame']:has(> [class*='centerCol'])::before {
   background:
-    repeating-linear-gradient(90deg, rgba(43, 48, 184, 0.05) 0 2px, transparent 2px 8px),
-    linear-gradient(to bottom, #ffffff 0%, #f4f5fb 100%);
-  border-bottom: 2px solid rgba(126, 14, 228, 0.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    repeating-linear-gradient(90deg, rgba(36, 70, 224, 0.05) 0 2px, transparent 2px 8px),
+    linear-gradient(to bottom, #ffffff 0%, #eef1fa 100%);
+  border-bottom: 2px solid rgba(36, 70, 224, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
-/* 右侧三个系统窗口按钮：只在左侧放一条淡淡的像素虚线，不做淡化/包裹 */
-html[data-windows-titlebar][data-dsh-closure-skin] .cl-caption-controls {
+/* 右侧三个系统窗口按钮：只在左侧放一条淡淡的像素虚线 */
+html[data-windows-titlebar][data-dsh-nascence-skin] .tn-caption-controls {
   position: fixed;
   top: 0;
   right: 138px;
@@ -536,21 +562,21 @@ html[data-windows-titlebar][data-dsh-closure-skin] .cl-caption-controls {
   z-index: 41;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(238, 240, 255, 0.38) 0 2px,
-    rgba(238, 240, 255, 0.08) 2px 4px
+    rgba(232, 236, 248, 0.4) 0 2px,
+    rgba(232, 236, 248, 0.08) 2px 4px
   );
   image-rendering: pixelated;
 }
-html[data-windows-titlebar][data-dsh-closure-skin] body:not([data-ds-dark-theme]) .cl-caption-controls {
+html[data-windows-titlebar][data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .tn-caption-controls {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(43, 48, 184, 0.28) 0 2px,
-    rgba(43, 48, 184, 0.06) 2px 4px
+    rgba(36, 70, 224, 0.3) 0 2px,
+    rgba(36, 70, 224, 0.06) 2px 4px
   );
 }
 
-/* caption 居中的菜单名：只是标题栏标签，正式名字在左侧品牌位 */
-html[data-windows-titlebar][data-dsh-closure-skin] [class*='frame']:has(> [class*='centerCol'])::after {
+/* caption 居中的菜单名：TMLS-EVENT-HORIZON */
+html[data-windows-titlebar][data-dsh-nascence-skin] [class*='frame']:has(> [class*='centerCol'])::after {
   content: '${CAPTION_BRAND}';
   position: absolute;
   top: 0;
@@ -562,7 +588,7 @@ html[data-windows-titlebar][data-dsh-closure-skin] [class*='frame']:has(> [class
   justify-content: center;
   z-index: 1;
   pointer-events: none;
-  font-family: 'CLSR Display', var(--cl-font);
+  font-family: 'TMLS Display', var(--tn-font);
   font-size: 18px;
   font-weight: 900;
   letter-spacing: 0.2em;
@@ -570,66 +596,77 @@ html[data-windows-titlebar][data-dsh-closure-skin] [class*='frame']:has(> [class
   transform-origin: center center;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #eef0ff;
-  text-shadow: 0 0 8px rgba(126, 14, 228, 0.85), 0 1px 0 rgba(0, 0, 0, 0.35);
+  color: #e8ecf8;
+  text-shadow: 0 0 10px rgba(140, 107, 255, 0.85), 0 1px 0 rgba(10, 14, 36, 0.45);
 }
-html[data-windows-titlebar][data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='frame']:has(> [class*='centerCol'])::after {
-  color: #2b30b8;
+html[data-windows-titlebar][data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='frame']:has(> [class*='centerCol'])::after {
+  color: #2446e0;
   text-shadow: none;
 }
 /* 窄窗口时菜单名会和左侧「应用/编辑」抢位置，直接收起 */
 @media (max-width: 760px) {
-  html[data-windows-titlebar][data-dsh-closure-skin] [class*='frame']:has(> [class*='centerCol'])::after {
+  html[data-windows-titlebar][data-dsh-nascence-skin] [class*='frame']:has(> [class*='centerCol'])::after {
     display: none;
   }
 }
 
 /* 左上角侧栏 toggle：宿主 fixed 在 caption 行里，只重新着色 */
-html[data-windows-titlebar][data-dsh-closure-skin] [data-slot='sidebar'] button:is([data-sidebar-toggle], [class*='toggle']) {
+html[data-windows-titlebar][data-dsh-nascence-skin] [data-slot='sidebar'] button:is([data-sidebar-toggle], [class*='toggle']) {
   color: #ffffff;
   border-radius: 2px;
 }
-html[data-windows-titlebar][data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-slot='sidebar'] button:is([data-sidebar-toggle], [class*='toggle']) {
-  color: var(--cl-blue);
+html[data-windows-titlebar][data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-slot='sidebar'] button:is([data-sidebar-toggle], [class*='toggle']) {
+  color: var(--tn-blue);
 }
 
 /* ———— 品牌位 / 字标 ———— */
-html[data-dsh-closure-skin] .cl-brand {
+html[data-dsh-nascence-skin] .tn-brand {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
-html[data-dsh-closure-skin] .cl-brand img { display: block; height: 34px; width: auto; margin: -5px 0; image-rendering: pixelated; }
-html[data-dsh-closure-skin] .cl-name {
-  font-family: var(--cl-font);
+html[data-dsh-nascence-skin] .tn-brand img {
+  display: block;
+  height: 34px;
+  width: auto;
+  margin: -5px 0;
+  image-rendering: pixelated;
+  filter: hue-rotate(-32deg) saturate(1.15) drop-shadow(0 0 6px rgba(91, 123, 255, 0.45));
+}
+html[data-dsh-nascence-skin] .tn-name {
+  font-family: var(--tn-font);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--cl-violet) !important;
+  color: var(--tn-blue-hi) !important;
   white-space: nowrap;
 }
-html[data-dsh-closure-skin] .cl-hero-logo {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .tn-name {
+  color: var(--tn-blue) !important;
+}
+html[data-dsh-nascence-skin] .tn-hero-logo {
   display: block;
   height: 74px;
   margin: -11px 0;
   width: auto;
   image-rendering: pixelated;
   opacity: 0.95;
+  filter: hue-rotate(-32deg) saturate(1.15) drop-shadow(0 0 12px rgba(140, 107, 255, 0.45));
 }
 
 /* ———— 像素图标：保留宿主 SVG 的尺寸/交互，只替换绘制 ———— */
 /* 侧栏面板图标：插件 = 电视，自动化任务 = 图2，更多 = 三菱形。
    用 mask 取形状，深色白、浅色紫，带自发光。 */
-html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-plugin-pinwheel']),
-html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-clock']),
-html[data-dsh-closure-skin] [data-slot='sidebar'] button[aria-haspopup='menu'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-apps-add']) {
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-plugin-pinwheel']),
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-clock']),
+html[data-dsh-nascence-skin] [data-slot='sidebar'] button[aria-haspopup='menu'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-apps-add']) {
   width: 28px !important;
   height: 28px !important;
   margin: -4px;
-  background-color: var(--cl-icon);
+  background-color: var(--tn-icon);
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-plugin-pinwheel']) {
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-plugin-pinwheel']) {
   -webkit-mask-image: url('${ICON_PLUGIN_GLOW}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -639,7 +676,7 @@ html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[
   mask-position: center;
   mask-size: contain;
 }
-html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-clock']) {
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-clock']) {
   -webkit-mask-image: url('${ICON_BOT_GLOW}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -649,7 +686,7 @@ html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[
   mask-position: center;
   mask-size: contain;
 }
-html[data-dsh-closure-skin] [data-slot='sidebar'] button[aria-haspopup='menu'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-apps-add']) {
+html[data-dsh-nascence-skin] [data-slot='sidebar'] button[aria-haspopup='menu'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-apps-add']) {
   -webkit-mask-image: url('${ICON_MORE_GLOW}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -659,19 +696,19 @@ html[data-dsh-closure-skin] [data-slot='sidebar'] button[aria-haspopup='menu'] [
   mask-position: center;
   mask-size: contain;
 }
-html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-plugin-pinwheel']) svg,
-html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-clock']) svg,
-html[data-dsh-closure-skin] [data-slot='sidebar'] button[aria-haspopup='menu'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-apps-add']) svg {
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-plugin-pinwheel']) svg,
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-clock']) svg,
+html[data-dsh-nascence-skin] [data-slot='sidebar'] button[aria-haspopup='menu'] [class*='panelGlyph']:has(svg[data-icon^='dsw-icon-apps-add']) svg {
   opacity: 0 !important;
 }
 
 /* 所有「更多 / ...」：三菱形 */
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-ellipsis'] {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-ellipsis'] {
   width: 24px !important;
   height: 24px !important;
   margin: -4px;
   color: transparent !important;
-  background-color: var(--cl-icon);
+  background-color: var(--tn-icon);
   -webkit-mask-image: url('${ICON_MORE_GLOW}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -682,12 +719,12 @@ html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-ellipsis'] {
   mask-size: contain;
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-ellipsis'] > * {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-ellipsis'] > * {
   opacity: 0 !important;
 }
 
 /* 刷新：回放箭头图标（用户提供的素材），不旋转 */
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-refresh'] {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-refresh'] {
   width: 22px !important;
   height: 22px !important;
   margin: -3px;
@@ -697,18 +734,18 @@ html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-refresh'] {
   animation: none !important;
   transform: none !important;
 }
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-refresh'] > * {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-refresh'] > * {
   opacity: 0 !important;
 }
-@keyframes cl-icon-spin {
+@keyframes tn-icon-spin {
   to { transform: rotate(360deg); }
 }
 
 /* 加载中：同一个像素圆点环，黄色，转得更快 */
-html[data-dsh-closure-skin] svg[data-state='ongoing'],
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-loading'] {
+html[data-dsh-nascence-skin] svg[data-state='ongoing'],
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-loading'] {
   color: transparent !important;
-  background-color: var(--cl-spin);
+  background-color: var(--tn-spin);
   -webkit-mask-image: url('${ICON_SPINNER}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -718,28 +755,28 @@ html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-loading'] {
   mask-position: center;
   mask-size: contain;
   image-rendering: pixelated;
-  animation: cl-icon-spin 0.9s steps(8) infinite !important;
+  animation: tn-icon-spin 0.9s steps(8) infinite !important;
   transform-origin: 50% 50%;
 }
 /* 浅色底上淡蓝图标会糊掉，压暗一档 */
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) svg[data-icon^='dsw-icon-refresh'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) svg[data-icon^='dsw-icon-refresh'] {
   background: url('${ICON_REFRESH_LIGHT_GLOW}') center / contain no-repeat;
 }
 /* 刷新按钮处于 ongoing 时也保持同一个静止图标：加载环只留给真正的加载图标 */
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-refresh'] {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-refresh'] {
   animation: none !important;
   transform: none !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
   background-color: transparent !important;
   background: url('${ICON_REFRESH_GLOW}') center / contain no-repeat !important;
-}html[data-dsh-closure-skin] svg[data-state='ongoing'] > *,
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-loading'] > * {
+}html[data-dsh-nascence-skin] svg[data-state='ongoing'] > *,
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-loading'] > * {
   opacity: 0 !important;
 }
 
 /* 文件夹：关闭 = 图6，打开 = 图7 */
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-folder-close'] {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-folder-close'] {
   width: 19px !important;
   height: 19px !important;
   margin: -1.5px;
@@ -747,32 +784,32 @@ html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-folder-close'] {
   image-rendering: pixelated;
 }
 /* 浅色底上白色文件夹会糊进背景：压暗 + 紫色描边 */
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) svg[data-icon^='dsw-icon-folder-close'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) svg[data-icon^='dsw-icon-folder-close'] {
   background: url('${ICON_FOLDER_CLOSED_LIGHT_GLOW}') center / contain no-repeat;
 }
 /* 黄色文件夹同样加描边，但不压暗 */
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) svg[data-icon^='dsw-icon-folder-open'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) svg[data-icon^='dsw-icon-folder-open'] {
   background: url('${ICON_FOLDER_OPEN_LIGHT_GLOW}') center / contain no-repeat;
 }
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-folder-open'] {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-folder-open'] {
   width: 19px !important;
   height: 19px !important;
   margin: -1.5px;
   background: url('${ICON_FOLDER_OPEN_GLOW}') center / contain no-repeat;
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-folder-close'] > *,
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-folder-open'] > * {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-folder-close'] > *,
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-folder-open'] > * {
   opacity: 0 !important;
 }
 
 /* 置顶：用户提供的像素箭头 */
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-pin'] {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-pin'] {
   width: 24px !important;
   height: 24px !important;
   margin: -4px;
   color: transparent !important;
-  background-color: var(--cl-icon);
+  background-color: var(--tn-icon);
   -webkit-mask-image: url('${ICON_PIN_GLOW}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -783,7 +820,7 @@ html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-pin'] {
   mask-size: contain;
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-pin'] > * {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-pin'] > * {
   opacity: 0 !important;
 }
 
@@ -791,7 +828,7 @@ html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-pin'] > * {
    跟之前「完全权限」那版一样：换的是图标容器（triggerIcon / itemIcon）的背景，
    原 svg 直接隐藏，不再用轮询给 svg 打标记，所以不会闪。
    外面（触发按钮）额外按 aria-label / title 文案兜底，纯 CSS 就能对上。 */
-html[data-dsh-closure-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm] {
+html[data-dsh-nascence-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm] {
   width: 18px;
   height: 18px;
   background-position: center;
@@ -799,49 +836,49 @@ html[data-dsh-closure-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[dat
   background-size: contain;
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm] > * {
+html[data-dsh-nascence-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm] > * {
   display: none !important;
 }
-html[data-dsh-closure-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm='read-only'],
-html[data-dsh-closure-skin] button[aria-label*='仅可查看'] [class*='triggerIcon'],
-html[data-dsh-closure-skin] button[title*='仅可查看'] [class*='triggerIcon'] {
+html[data-dsh-nascence-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm='read-only'],
+html[data-dsh-nascence-skin] button[aria-label*='仅可查看'] [class*='triggerIcon'],
+html[data-dsh-nascence-skin] button[title*='仅可查看'] [class*='triggerIcon'] {
   background-image: url('${ICON_PERM_LOCK}');
 }
-html[data-dsh-closure-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm='workspace-write'],
-html[data-dsh-closure-skin] button[aria-label*='工作区内修改'] [class*='triggerIcon'],
-html[data-dsh-closure-skin] button[title*='工作区内修改'] [class*='triggerIcon'] {
+html[data-dsh-nascence-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm='workspace-write'],
+html[data-dsh-nascence-skin] button[aria-label*='工作区内修改'] [class*='triggerIcon'],
+html[data-dsh-nascence-skin] button[title*='工作区内修改'] [class*='triggerIcon'] {
   background-image: url('${ICON_PERM_UNLOCK}');
 }
-html[data-dsh-closure-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm='full-access'],
-html[data-dsh-closure-skin] button[aria-label*='完全权限'] [class*='triggerIcon'],
-html[data-dsh-closure-skin] button[title*='完全权限'] [class*='triggerIcon'] {
+html[data-dsh-nascence-skin] :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm='full-access'],
+html[data-dsh-nascence-skin] button[aria-label*='完全权限'] [class*='triggerIcon'],
+html[data-dsh-nascence-skin] button[title*='完全权限'] [class*='triggerIcon'] {
   background-image: url('${ICON_PERM_FULL}');
 }
 /* 浅色底上白/淡色图标会糊掉，压暗一档 */
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm='read-only'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) button[aria-label*='仅可查看'] [class*='triggerIcon'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) button[title*='仅可查看'] [class*='triggerIcon'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm='read-only'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) button[aria-label*='仅可查看'] [class*='triggerIcon'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) button[title*='仅可查看'] [class*='triggerIcon'] {
   background-image: url('${ICON_PERM_LOCK_LIGHT}');
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm='workspace-write'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) button[aria-label*='工作区内修改'] [class*='triggerIcon'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) button[title*='工作区内修改'] [class*='triggerIcon'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm='workspace-write'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) button[aria-label*='工作区内修改'] [class*='triggerIcon'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) button[title*='工作区内修改'] [class*='triggerIcon'] {
   background-image: url('${ICON_PERM_UNLOCK_LIGHT}');
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) :is([class*='triggerIcon'], [class*='itemIcon'])[data-cl-perm='full-access'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) button[aria-label*='完全权限'] [class*='triggerIcon'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) button[title*='完全权限'] [class*='triggerIcon'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) :is([class*='triggerIcon'], [class*='itemIcon'])[data-tn-perm='full-access'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) button[aria-label*='完全权限'] [class*='triggerIcon'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) button[title*='完全权限'] [class*='triggerIcon'] {
   background-image: url('${ICON_PERM_FULL_LIGHT}');
 }
 
 /* 归档 / 取消归档：同风格像素盒 */
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-archive'],
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-unarchive'] {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-archive'],
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-unarchive'] {
   width: 24px !important;
   height: 24px !important;
   margin: -4px;
   color: transparent !important;
-  background-color: var(--cl-icon);
+  background-color: var(--tn-icon);
   -webkit-mask-image: url('${ICON_ARCHIVE_GLOW}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -852,24 +889,24 @@ html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-unarchive'] {
   mask-size: 120%;
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-archive'] > *,
-html[data-dsh-closure-skin] svg[data-icon^='dsw-icon-unarchive'] > * {
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-archive'] > *,
+html[data-dsh-nascence-skin] svg[data-icon^='dsw-icon-unarchive'] > * {
   opacity: 0 !important;
 }
 
 /* ———— 像素弹窗：输入框 / 发送 / 标签 / 新建会话 / 卡片 ———— */
 /* 状态行底衬：抄 dsh-deep-whale 的做法——在 composer dock 上铺一层独立的
    ::before 背板（渐变两端淡出、胶囊圆角），不碰卡片本身，也不加全屏层。
-   颜色取 .cl-scene 底部合成色：深色 #11102d，浅色 #e9e2ef。 */
-html[data-dsh-closure-skin] [data-composer-card] + div[class*='dock'] {
+   颜色取 .tn-scene 底部合成色：深色 #11102d，浅色 #e9e2ef。 */
+html[data-dsh-nascence-skin] [data-composer-card] + div[class*='dock'] {
   position: relative;
   isolation: isolate;
 }
-html[data-dsh-closure-skin] [data-composer-card] + div[class*='dock']::before {
+html[data-dsh-nascence-skin] [data-composer-card] + div[class*='dock']::before {
   content: '';
   position: absolute;
-  left: calc(-1 * var(--cl-dock-bleed-l, 48px));
-  right: calc(-1 * var(--cl-dock-bleed-r, 48px));
+  left: calc(-1 * var(--tn-dock-bleed-l, 48px));
+  right: calc(-1 * var(--tn-dock-bleed-r, 48px));
   top: 0;
   bottom: -2px;
   z-index: -1;
@@ -878,115 +915,115 @@ html[data-dsh-closure-skin] [data-composer-card] + div[class*='dock']::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(17, 16, 45, 0.96) 10%,
-    rgba(17, 16, 45, 0.96) 90%,
+    rgba(13, 19, 52, 0.96) 10%,
+    rgba(13, 19, 52, 0.96) 90%,
     transparent
   );
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme])
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme])
   [data-composer-card] + div[class*='dock']::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(233, 226, 239, 0.96) 10%,
-    rgba(233, 226, 239, 0.96) 90%,
+    rgba(232, 236, 248, 0.96) 10%,
+    rgba(232, 236, 248, 0.96) 90%,
     transparent
   );
 }
 
-html[data-dsh-closure-skin] [data-composer-card] {
+html[data-dsh-nascence-skin] [data-composer-card] {
   position: relative !important;
-  border: 2px solid var(--cl-px-line) !important;
+  border: 2px solid var(--tn-px-line) !important;
   border-radius: 9px !important;
   corner-shape: bevel;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 4px),
-    linear-gradient(180deg, #1d1e2d 0 22%, #1a1b29 22% 45%, #171825 45% 70%, #14151f 70%) !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.014) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #141d4f 0 22%, #111842 22% 45%, #0e1438 45% 70%, #0c1233 70%) !important;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    4px 4px 0 var(--cl-px-shadow),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+    0 0 0 1px var(--tn-px-outer),
+    4px 4px 0 var(--tn-px-shadow),
+    inset 0 0 0 1px rgba(91, 123, 255, 0.1) !important;
   overflow: visible !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-composer-card] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-composer-card] {
   background:
-    repeating-linear-gradient(180deg, rgba(126, 14, 228, 0.025) 0 2px, transparent 2px 4px),
-    linear-gradient(180deg, #ffffff 0 22%, #fcfaff 22% 45%, #f9f6fe 45% 70%, #f5f1fb 70%) !important;
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.02) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #ffffff 0 22%, #fafbfe 22% 45%, #f5f7fd 45% 70%, #eff2fb 70%) !important;
 }
-html[data-dsh-closure-skin] [data-composer-card]::before,
-html[data-dsh-closure-skin] [data-composer-card]::after {
+html[data-dsh-nascence-skin] [data-composer-card]::before,
+html[data-dsh-nascence-skin] [data-composer-card]::after {
   content: '';
   position: absolute;
   z-index: 2;
   pointer-events: none;
 }
-html[data-dsh-closure-skin] [data-composer-card]::before {
+html[data-dsh-nascence-skin] [data-composer-card]::before {
   right: -16px;
   left: auto;
   bottom: 16px;
   width: 16px;
   height: 24px;
-  background: var(--cl-px-line);
+  background: var(--tn-px-line);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-html[data-dsh-closure-skin] [data-composer-card]::after {
+html[data-dsh-nascence-skin] [data-composer-card]::after {
   right: -11px;
   left: auto;
   bottom: 20px;
   width: 11px;
   height: 16px;
-  background: var(--cl-composer-fill-2);
+  background: var(--tn-composer-fill-2);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-html[data-dsh-closure-skin] [data-composer-card] [class*='_primary'] {
-  border: 2px solid rgba(255, 255, 255, 0.38) !important;
+html[data-dsh-nascence-skin] [data-composer-card] [class*='_primary'] {
+  border: 2px solid #5b7bff !important;
   border-radius: 4px !important;
   corner-shape: bevel;
-  background: linear-gradient(180deg, #ff5fb0 0 34%, #e83a86 34% 68%, #b01d5c 68%) !important;
+  background: linear-gradient(180deg, #4b6eff 0 34%, #2446e0 34% 68%, #162d9e 68%) !important;
   color: #ffffff !important;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    3px 3px 0 var(--cl-px-shadow),
-    0 0 12px rgba(255, 62, 165, 0.35) !important;
+    0 0 0 1px var(--tn-px-outer),
+    3px 3px 0 var(--tn-px-shadow),
+    0 0 14px rgba(91, 123, 255, 0.42) !important;
 }
-html[data-dsh-closure-skin] [data-composer-card] [class*='_primary'] svg {
+html[data-dsh-nascence-skin] [data-composer-card] [class*='_primary'] svg {
   color: #ffffff !important;
 }
-html[data-dsh-closure-skin] [data-composer-card] [class*='_add'] {
+html[data-dsh-nascence-skin] [data-composer-card] [class*='_add'] {
   box-sizing: border-box;
   display: grid !important;
   place-items: center !important;
   padding: 0 !important;
   line-height: 0 !important;
-  border: 2px solid rgba(190, 160, 255, 0.8) !important;
+  border: 2px solid rgba(91, 123, 255, 0.82) !important;
   border-radius: 50% !important;
   corner-shape: round;
-  background: #4b3a8f !important;
-  color: #ffffff !important;
+  background: #1d35a8 !important;
+  color: #e8ecf8 !important;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    0 0 10px var(--cl-composer-add-glow) !important;
+    0 0 0 1px var(--tn-px-outer),
+    0 0 10px var(--tn-composer-add-glow) !important;
 }
-html[data-dsh-closure-skin] [data-composer-card] [class*='_add']:hover:not(:disabled) {
-  background: #5a47a6 !important;
+html[data-dsh-nascence-skin] [data-composer-card] [class*='_add']:hover:not(:disabled) {
+  background: #2446e0 !important;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    0 0 14px var(--cl-composer-add-glow) !important;
+    0 0 0 1px var(--tn-px-outer),
+    0 0 14px rgba(140, 107, 255, 0.5) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-composer-card] [class*='_add'] {
-  border-color: rgba(126, 14, 228, 0.45) !important;
-  background: #e9ddff !important;
-  color: #4b2f9e !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-composer-card] [class*='_add'] {
+  border-color: rgba(36, 70, 224, 0.45) !important;
+  background: #e2e8fc !important;
+  color: #2446e0 !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-composer-card] [class*='_add']:hover:not(:disabled) {
-  background: #f1e8ff !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-composer-card] [class*='_add']:hover:not(:disabled) {
+  background: #d3ddfc !important;
 }
-html[data-dsh-closure-skin] [data-composer-card] [class*='_add'] svg {
+html[data-dsh-nascence-skin] [data-composer-card] [class*='_add'] svg {
   display: block !important;
   margin: 0 !important;
   /* 宿主那颗加号换成像素加号：保留 SVG 尺寸与交互，只替换绘制 */
   color: transparent !important;
-  background-color: #ffffff;
+  background-color: #e8ecf8;
   -webkit-mask-image: url('${ICON_PLUS}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -997,36 +1034,36 @@ html[data-dsh-closure-skin] [data-composer-card] [class*='_add'] svg {
   mask-size: contain;
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] [data-composer-card] [class*='_add'] svg > * {
+html[data-dsh-nascence-skin] [data-composer-card] [class*='_add'] svg > * {
   opacity: 0 !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-composer-card] [class*='_add'] svg {
-  background-color: #4b2f9e;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-composer-card] [class*='_add'] svg {
+  background-color: #2446e0;
 }
-html[data-dsh-closure-skin] [data-conversation-tabs] button[class*='_tab'] {
+html[data-dsh-nascence-skin] [data-conversation-tabs] button[class*='_tab'] {
   padding: 4px 8px !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: #a99cc0 !important;
+  color: #8f9fcb !important;
   line-height: 18px !important;
   box-shadow: none !important;
 }
-html[data-dsh-closure-skin] [data-conversation-tabs] button[class*='_tab']:hover {
+html[data-dsh-nascence-skin] [data-conversation-tabs] button[class*='_tab']:hover {
   background: transparent !important;
-  color: #e6d8f2 !important;
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] [data-conversation-tabs] button[class*='_tabActive'] {
-  color: #ffe0f0 !important;
+html[data-dsh-nascence-skin] [data-conversation-tabs] button[class*='_tabActive'] {
+  color: #f5d76e !important;
   background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  text-shadow: 0 0 6px rgba(255, 120, 190, 0.25);
+  text-shadow: 0 0 8px rgba(245, 215, 110, 0.35);
 }
-html[data-dsh-closure-skin] [data-conversation-tabs] button[class*='_tabActive']::after {
+html[data-dsh-nascence-skin] [data-conversation-tabs] button[class*='_tabActive']::after {
   display: none !important;
 }
-html[data-dsh-closure-skin] [data-conversation-tabs] button [class*='_tabLabel'] {
+html[data-dsh-nascence-skin] [data-conversation-tabs] button [class*='_tabLabel'] {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -1034,109 +1071,109 @@ html[data-dsh-closure-skin] [data-conversation-tabs] button [class*='_tabLabel']
   background-color: transparent !important;
   box-shadow: none !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-conversation-tabs] button[class*='_tab'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-conversation-tabs] button[class*='_tab'] {
   border: 0 !important;
   background: transparent !important;
-  color: #5a4778 !important;
+  color: #4f5e8c !important;
   box-shadow: none !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-conversation-tabs] button[class*='_tabActive'] {
-  color: #7a1d5a !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-conversation-tabs] button[class*='_tabActive'] {
+  color: #2446e0 !important;
   text-shadow: none;
   background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-html[data-dsh-closure-skin] [class*='newSessionRow'] button[class*='newSession'],
-html[data-dsh-closure-skin] [data-slot='sidebar'] button[class*='newSession'],
-html[data-dsh-closure-skin] button[class*='newSession'] {
-  border: 2px solid var(--cl-px-line) !important;
+html[data-dsh-nascence-skin] [class*='newSessionRow'] button[class*='newSession'],
+html[data-dsh-nascence-skin] [data-slot='sidebar'] button[class*='newSession'],
+html[data-dsh-nascence-skin] button[class*='newSession'] {
+  border: 2px solid var(--tn-px-line) !important;
   border-radius: 12px !important;
   corner-shape: bevel;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 4px),
-    linear-gradient(180deg, #3b2f7a 0 25%, #2f2566 25% 50%, #241c52 50% 75%, #1a1440 75%) !important;
-  color: #f6f0ff !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.04) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #3254eb 0 25%, #2446e0 25% 50%, #1b36b8 50% 75%, #14288c 75%) !important;
+  color: #e8ecf8 !important;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    3px 3px 0 var(--cl-px-shadow),
-    0 0 12px rgba(126, 14, 228, 0.2) !important;
+    0 0 0 1px var(--tn-px-outer),
+    3px 3px 0 var(--tn-px-shadow),
+    0 0 14px rgba(91, 123, 255, 0.28) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) button[class*='newSession'] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) button[class*='newSession'] {
   background:
-    repeating-linear-gradient(180deg, rgba(126, 14, 228, 0.03) 0 2px, transparent 2px 4px),
-    linear-gradient(180deg, #f8f3ff 0 25%, #f1eaff 25% 50%, #e8ddff 50% 75%, #ded0ff 75%) !important;
-  color: #3a1a6e !important;
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.03) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #f6f8fe 0 25%, #ecf0fc 25% 50%, #e0e7fb 50% 75%, #d3def9 75%) !important;
+  color: #141a3a !important;
 }
-html[data-dsh-closure-skin] [data-action-card],
-html[data-dsh-closure-skin] [data-tool] [class*='_card']:not([class*='cardBody']):not([class*='cardHeader']):not([class*='cardFooter']) {
-  border: 2px solid var(--cl-tool-line) !important;
+html[data-dsh-nascence-skin] [data-action-card],
+html[data-dsh-nascence-skin] [data-tool] [class*='_card']:not([class*='cardBody']):not([class*='cardHeader']):not([class*='cardFooter']) {
+  border: 2px solid var(--tn-tool-line) !important;
   border-radius: 6px !important;
   corner-shape: bevel;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    3px 3px 0 var(--cl-px-shadow),
-    0 0 12px var(--cl-tool-glow) !important;
+    0 0 0 1px var(--tn-px-outer),
+    3px 3px 0 var(--tn-px-shadow),
+    0 0 12px var(--tn-tool-glow) !important;
 }
-html[data-dsh-closure-skin] [data-changed-files],
-html[data-dsh-closure-skin] [data-presented-file] {
-  border: 2px solid var(--cl-tool-line) !important;
+html[data-dsh-nascence-skin] [data-changed-files],
+html[data-dsh-nascence-skin] [data-presented-file] {
+  border: 2px solid var(--tn-tool-line) !important;
   border-radius: 6px !important;
   corner-shape: bevel;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    3px 3px 0 var(--cl-px-shadow),
-    0 0 12px var(--cl-tool-glow) !important;
+    0 0 0 1px var(--tn-px-outer),
+    3px 3px 0 var(--tn-px-shadow),
+    0 0 12px var(--tn-tool-glow) !important;
 }
-html[data-dsh-closure-skin] [data-tool] [class*='cr4P6W_card'],
-html[data-dsh-closure-skin] [class*='cr4P6W_card'] {
-  border: 2px solid var(--cl-run-line) !important;
+html[data-dsh-nascence-skin] [data-tool] [class*='cr4P6W_card'],
+html[data-dsh-nascence-skin] [class*='cr4P6W_card'] {
+  border: 2px solid var(--tn-run-line) !important;
   border-radius: 6px !important;
   corner-shape: bevel;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    3px 3px 0 var(--cl-px-shadow),
-    0 0 12px var(--cl-run-glow) !important;
+    0 0 0 1px var(--tn-px-outer),
+    3px 3px 0 var(--tn-px-shadow),
+    0 0 12px var(--tn-run-glow) !important;
 }
 
 /* ———— 选中会话 / 会话信息浮窗 ———— */
-html[data-dsh-closure-skin] [data-slot='sidebar'] [class*='sessionRow'][class*='selected'],
-html[data-dsh-closure-skin] [data-slot='sidebar'] [data-row-key][aria-selected='true'] {
-  --dsw-alias-label-primary: #e6fdff;
-  --dsw-alias-label-secondary: #8fe9f0;
-  --dsw-alias-label-tertiary: #6fd4df;
-  --dsw-alias-label-caption: #6fd4df;
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [class*='sessionRow'][class*='selected'],
+html[data-dsh-nascence-skin] [data-slot='sidebar'] [data-row-key][aria-selected='true'] {
+  --dsw-alias-label-primary: #e8ecf8;
+  --dsw-alias-label-secondary: #bcc8f5;
+  --dsw-alias-label-tertiary: #96a8e8;
+  --dsw-alias-label-caption: #96a8e8;
   position: relative;
   overflow: hidden;
-  border: 2px solid rgba(53, 224, 208, 0.7) !important;
+  border: 2px solid rgba(91, 123, 255, 0.85) !important;
   border-radius: 999px !important;
   background:
-    repeating-linear-gradient(180deg, rgba(53, 224, 208, 0.09) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #3b70d0 0%, #2b56a8 55%, #1d3f82 100%) !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.06) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #3c5eff 0%, #2446e0 55%, #162d9e 100%) !important;
   box-shadow:
-    0 0 0 1px #05060f,
-    0 0 16px rgba(53, 224, 208, 0.35),
-    inset 0 0 16px rgba(53, 224, 208, 0.12) !important;
-  color: #e6fdff !important;
+    0 0 0 1px #0a0e24,
+    0 0 16px rgba(91, 123, 255, 0.36),
+    inset 0 0 16px rgba(140, 107, 255, 0.16) !important;
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-slot='sidebar'] [class*='sessionRow'][class*='selected'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-slot='sidebar'] [data-row-key][aria-selected='true'] {
-  --dsw-alias-label-primary: #12305f;
-  --dsw-alias-label-secondary: #2f5a8f;
-  --dsw-alias-label-tertiary: #4a6f9a;
-  --dsw-alias-label-caption: #4a6f9a;
-  border-color: rgba(53, 160, 208, 0.5) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-slot='sidebar'] [class*='sessionRow'][class*='selected'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-slot='sidebar'] [data-row-key][aria-selected='true'] {
+  --dsw-alias-label-primary: #141a3a;
+  --dsw-alias-label-secondary: #2a4099;
+  --dsw-alias-label-tertiary: #45527d;
+  --dsw-alias-label-caption: #45527d;
+  border-color: rgba(36, 70, 224, 0.58) !important;
   background:
-    repeating-linear-gradient(180deg, rgba(53, 160, 208, 0.06) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #d7e8ff 0%, #c3dbff 55%, #aecdf7 100%) !important;
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #dce5ff 0%, #cad8ff 55%, #b8cbff 100%) !important;
   box-shadow:
-    0 0 0 1px rgba(43, 48, 184, 0.12),
-    0 0 12px rgba(53, 160, 208, 0.18),
-    inset 0 0 12px rgba(53, 160, 208, 0.06) !important;
-  color: #12305f !important;
+    0 0 0 1px rgba(36, 70, 224, 0.14),
+    0 0 12px rgba(91, 123, 255, 0.2),
+    inset 0 0 12px rgba(91, 123, 255, 0.08) !important;
+  color: #141a3a !important;
 }
-html[data-dsh-closure-skin] div:has(> [class*='hoverContent']),
-html[data-dsh-closure-skin] div:has(> div > [class*='hoverContent']) {
+html[data-dsh-nascence-skin] div:has(> [class*='hoverContent']),
+html[data-dsh-nascence-skin] div:has(> div > [class*='hoverContent']) {
   background-color: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -1144,258 +1181,252 @@ html[data-dsh-closure-skin] div:has(> div > [class*='hoverContent']) {
   padding: 0 !important;
   overflow: visible !important;
 }
-html[data-dsh-closure-skin] [class*='hoverContent'] {
+html[data-dsh-nascence-skin] [class*='hoverContent'] {
   position: relative;
   overflow: hidden;
-  border: 2px solid rgba(136, 112, 176, 0.6) !important;
+  border: 2px solid rgba(91, 123, 255, 0.62) !important;
   border-radius: 6px !important;
   corner-shape: bevel;
   padding: 8px 10px !important;
   background:
-    linear-gradient(rgba(126, 14, 228, 0.08) 1px, transparent 1px) 0 0 / 100% 6px,
-    linear-gradient(90deg, rgba(126, 14, 228, 0.08) 1px, transparent 1px) 0 0 / 6px 100%,
-    linear-gradient(180deg, rgba(20, 18, 42, 0.98), rgba(9, 10, 22, 0.98)) !important;
+    linear-gradient(rgba(91, 123, 255, 0.07) 1px, transparent 1px) 0 0 / 100% 6px,
+    linear-gradient(90deg, rgba(91, 123, 255, 0.07) 1px, transparent 1px) 0 0 / 6px 100%,
+    linear-gradient(180deg, rgba(17, 24, 66, 0.98), rgba(10, 14, 36, 0.99)) !important;
   box-shadow:
-    0 0 0 1px #05060f,
-    4px 4px 0 rgba(0, 0, 0, 0.4),
-    0 0 18px rgba(126, 14, 228, 0.22) !important;
-  color: #e8e8f0;
+    0 0 0 1px #0a0e24,
+    4px 4px 0 rgba(10, 14, 36, 0.5),
+    0 0 18px rgba(140, 107, 255, 0.24) !important;
+  color: #e8ecf8;
 }
-html[data-dsh-closure-skin] [class*='hoverContent']::after {
+html[data-dsh-nascence-skin] [class*='hoverContent']::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px);
-  opacity: 0.4;
+  background: repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.035) 0 1px, transparent 1px 3px);
+  opacity: 0.32;
 }
-html[data-dsh-closure-skin] [class*='hoverTitle'] {
-  color: #f4edff !important;
+html[data-dsh-nascence-skin] [class*='hoverTitle'] {
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] [class*='hoverPath'] {
-  color: #b08cff !important;
-  font-family: var(--cl-font-mono);
+html[data-dsh-nascence-skin] [class*='hoverPath'] {
+  color: #8c6bff !important;
+  font-family: var(--tn-font-mono);
 }
-html[data-dsh-closure-skin] [class*='hoverTime'],
-html[data-dsh-closure-skin] [class*='hoverStatus'] {
-  color: #35e0d0 !important;
+html[data-dsh-nascence-skin] [class*='hoverTime'],
+html[data-dsh-nascence-skin] [class*='hoverStatus'] {
+  color: #f5d76e !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='hoverContent'] {
-  border-color: rgba(114, 94, 146, 0.42) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='hoverContent'] {
+  border-color: rgba(36, 70, 224, 0.42) !important;
   background:
-    linear-gradient(rgba(126, 14, 228, 0.06) 1px, transparent 1px) 0 0 / 100% 6px,
-    linear-gradient(90deg, rgba(126, 14, 228, 0.06) 1px, transparent 1px) 0 0 / 6px 100%,
-    linear-gradient(180deg, #ffffff, #f5f1fb) !important;
-  color: #1a1d2e;
+    linear-gradient(rgba(36, 70, 224, 0.05) 1px, transparent 1px) 0 0 / 100% 6px,
+    linear-gradient(90deg, rgba(36, 70, 224, 0.05) 1px, transparent 1px) 0 0 / 6px 100%,
+    linear-gradient(180deg, #ffffff, #eef2fb) !important;
+  color: #141a3a;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='hoverTitle'] {
-  color: #2a1550 !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='hoverTitle'] {
+  color: #141a3a !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='hoverPath'] {
-  color: #6b3bbd !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='hoverPath'] {
+  color: #2446e0 !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='hoverTime'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='hoverStatus'] {
-  color: #0f7f8a !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='hoverTime'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='hoverStatus'] {
+  color: #6b4ce6 !important;
 }
 
-/* ———— 用户消息：无边框、外发光、低饱和紫、像素切角 ———— */
-html[data-dsh-closure-skin] [data-message-bubble] {
+/* ———— 用户消息：无边框、外发光、深空蓝、像素切角 ———— */
+html[data-dsh-nascence-skin] [data-message-bubble] {
   border: 0 !important;
   border-radius: 10px !important;
   corner-shape: bevel;
-  background: #363144 !important;
-  color: #ece7f7 !important;
-  /* 原来的 drop-shadow 外发光换成 box-shadow 的第一层：
-     气泡是带圆角/切角的实心矩形，box-shadow 与 drop-shadow 的轮廓一致，
-     但不会生成额外的滤镜效果节点（每条消息少一个离屏渲染面）。 */
+  background: #1a2459 !important;
+  color: #e8ecf8 !important;
   box-shadow:
-    0 0 8px rgba(136, 112, 176, 0.2),
-    0 0 14px rgba(136, 112, 176, 0.24),
-    0 0 28px rgba(136, 112, 176, 0.12) !important;
+    0 0 8px rgba(91, 123, 255, 0.22),
+    0 0 14px rgba(140, 107, 255, 0.22),
+    0 0 28px rgba(36, 70, 224, 0.14) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-message-bubble] {
-  background: #e9e3f4 !important;
-  color: #1d1830 !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-message-bubble] {
+  background: #e4eafb !important;
+  color: #141a3a !important;
   box-shadow:
-    0 0 8px rgba(78, 62, 102, 0.22),
-    0 0 14px rgba(78, 62, 102, 0.3),
-    0 0 28px rgba(78, 62, 102, 0.14) !important;
+    0 0 8px rgba(36, 70, 224, 0.18),
+    0 0 14px rgba(140, 107, 255, 0.2),
+    0 0 28px rgba(36, 70, 224, 0.1) !important;
 }
 
-/* 代码块沿用设置窗口结构：窄标题栏负责命令按钮，正文保持深色 CRT 终端。 */
-html[data-dsh-closure-skin] [class*='codeBlock']:not(pre) {
+/* 代码块沿用设置窗口结构：窄标题栏负责命令按钮，正文保持深空终端。 */
+html[data-dsh-nascence-skin] [class*='codeBlock']:not(pre) {
   overflow: hidden;
-  border: 1px solid var(--cl-retro-window-border) !important;
+  border: 1px solid var(--tn-retro-window-border) !important;
   border-radius: 0 !important;
-  background: var(--cl-retro-window-surface) !important;
+  background: var(--tn-retro-window-surface) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(53, 224, 208, 0.12),
-    3px 3px 0 rgba(0, 0, 0, 0.34) !important;
+    inset 0 0 0 1px rgba(91, 123, 255, 0.16),
+    3px 3px 0 rgba(10, 14, 36, 0.42) !important;
 }
-html[data-dsh-closure-skin] [class*='codeBlock']:not(pre) > :is([class*='header'], [class*='toolbar']) {
+html[data-dsh-nascence-skin] [class*='codeBlock']:not(pre) > :is([class*='header'], [class*='toolbar']) {
   min-height: 34px;
-  border-bottom: 1px solid var(--cl-retro-window-border) !important;
+  border-bottom: 1px solid var(--tn-retro-window-border) !important;
   border-radius: 0 !important;
-  background: var(--cl-retro-titlebar) !important;
-  color: #ffffff !important;
+  background: var(--tn-retro-titlebar) !important;
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] [class*='codeBlock']:not(pre) > :is([class*='header'], [class*='toolbar']) button {
-  border: 1px solid rgba(53, 224, 208, 0.4) !important;
+html[data-dsh-nascence-skin] [class*='codeBlock']:not(pre) > :is([class*='header'], [class*='toolbar']) button {
+  border: 1px solid rgba(91, 123, 255, 0.48) !important;
   border-radius: 0 !important;
-  background: rgba(8, 6, 24, 0.72) !important;
-  color: #ffffff !important;
-  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.44) !important;
+  background: rgba(10, 14, 36, 0.72) !important;
+  color: #e8ecf8 !important;
+  box-shadow: 1px 1px 0 rgba(10, 14, 36, 0.48) !important;
 }
-html[data-dsh-closure-skin] [class*='codeBlock'] pre,
-html[data-dsh-closure-skin] pre:not([class*='codeBlock']) {
+html[data-dsh-nascence-skin] [class*='codeBlock'] pre,
+html[data-dsh-nascence-skin] pre:not([class*='codeBlock']) {
   border: 0 !important;
   border-radius: 0 !important;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, rgba(5, 6, 18, 0.98), rgba(8, 10, 28, 0.98)) !important;
-  color: #d9fdf7 !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.018) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(10, 14, 36, 0.98), rgba(14, 20, 52, 0.98)) !important;
+  color: #e8ecf8 !important;
   box-shadow:
-    inset 4px 0 0 #7e0ee4,
-    inset 0 1px 0 rgba(53, 224, 208, 0.18) !important;
+    inset 4px 0 0 #2446e0,
+    inset 0 1px 0 rgba(91, 123, 255, 0.22) !important;
 }
-html[data-dsh-closure-skin] pre:not([class*='codeBlock']) {
-  border: 1px solid rgba(126, 14, 228, 0.42) !important;
+html[data-dsh-nascence-skin] pre:not([class*='codeBlock']) {
+  border: 1px solid rgba(91, 123, 255, 0.42) !important;
 }
 
-/* ———— 代码块：跟提交栏同一套倒角/描边，颜色压饱和、不抢眼 ————
-   .md-code-block 是宿主代码块容器上的稳定类名；标题条有两个变体：
-   卡片变体的 [class*='header'] 与流式变体的 [data-code-block-banner]。 */
-html[data-dsh-closure-skin] .md-code-block {
+/* ———— 代码块：跟提交栏同一套倒角/描边 ———— */
+html[data-dsh-nascence-skin] .md-code-block {
   position: relative;
-  border: 2px solid var(--cl-px-line) !important;
+  border: 2px solid var(--tn-px-line) !important;
   border-radius: 9px !important;
   corner-shape: bevel;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 4px),
-    linear-gradient(180deg, #1d1e2d 0 22%, #1a1b29 22% 45%, #171825 45% 70%, #14151f 70%) !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.014) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #141d4f 0 22%, #111842 22% 45%, #0e1438 45% 70%, #0a0e24 70%) !important;
   box-shadow:
-    0 0 0 1px var(--cl-px-outer),
-    4px 4px 0 var(--cl-px-shadow),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+    0 0 0 1px var(--tn-px-outer),
+    4px 4px 0 var(--tn-px-shadow),
+    inset 0 0 0 1px rgba(91, 123, 255, 0.08) !important;
 }
-html[data-dsh-closure-skin] .md-code-block :is([class*='header'], [data-code-block-banner]) {
+html[data-dsh-nascence-skin] .md-code-block :is([class*='header'], [data-code-block-banner]) {
   min-height: 30px;
   padding: 6px 12px !important;
-  border-bottom: 1px solid rgba(136, 112, 176, 0.3) !important;
+  border-bottom: 1px solid rgba(91, 123, 255, 0.28) !important;
   border-radius: 9px 9px 0 0 !important;
   corner-shape: bevel;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)) !important;
-  color: #a9a3bd !important;
+  background: linear-gradient(180deg, rgba(91, 123, 255, 0.08), rgba(91, 123, 255, 0.02)) !important;
+  color: #a9b8e0 !important;
 }
-html[data-dsh-closure-skin] .md-code-block :is([class*='language'], [class*='infostring']) {
+html[data-dsh-nascence-skin] .md-code-block :is([class*='language'], [class*='infostring']) {
   display: inline-flex !important;
   align-items: center;
   gap: 6px;
-  color: #9a94ab !important;
+  color: #97a7d2 !important;
   font-size: 10.5px !important;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-html[data-dsh-closure-skin] .md-code-block :is([class*='language'], [class*='infostring'])::before {
+html[data-dsh-nascence-skin] .md-code-block :is([class*='language'], [class*='infostring'])::before {
   content: '';
   width: 4px;
   height: 4px;
   flex: none;
-  background: rgba(136, 112, 176, 0.5);
+  background: rgba(245, 215, 110, 0.72);
 }
-html[data-dsh-closure-skin] .md-code-block :is([class*='header'], [data-code-block-banner]) button {
-  border: 1px solid rgba(136, 112, 176, 0.35) !important;
+html[data-dsh-nascence-skin] .md-code-block :is([class*='header'], [data-code-block-banner]) button {
+  border: 1px solid rgba(91, 123, 255, 0.35) !important;
   border-radius: 3px !important;
   background: transparent !important;
-  color: #a9a3bd !important;
+  color: #a9b8e0 !important;
   box-shadow: none !important;
 }
-html[data-dsh-closure-skin] .md-code-block :is([class*='header'], [data-code-block-banner]) button:hover {
-  border-color: rgba(136, 112, 176, 0.6) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  color: #d9d3ea !important;
+html[data-dsh-nascence-skin] .md-code-block :is([class*='header'], [data-code-block-banner]) button:hover {
+  border-color: rgba(91, 123, 255, 0.7) !important;
+  background: rgba(91, 123, 255, 0.12) !important;
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] .md-code-block pre {
+html[data-dsh-nascence-skin] .md-code-block pre {
   border: 0 !important;
-  /* 只圆底角：正文与卡片同宽时，方角会盖住卡片底部的倒角描边 */
   border-radius: 0 0 9px 9px !important;
   corner-shape: bevel;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #12131f, #0e0f19) !important;
-  color: #d9d5e6 !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.014) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #0d1334, #0a0e24) !important;
+  color: #e8ecf8 !important;
   box-shadow: none !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .md-code-block {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .md-code-block {
   background:
-    repeating-linear-gradient(180deg, rgba(126, 14, 228, 0.02) 0 2px, transparent 2px 4px),
-    linear-gradient(180deg, #ffffff 0 22%, #fcfaff 22% 45%, #f9f6fe 45% 70%, #f5f1fb 70%) !important;
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.018) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #ffffff 0 22%, #fafbfe 22% 45%, #f4f6fc 45% 70%, #eef1fa 70%) !important;
   box-shadow:
-    0 0 0 1px rgba(43, 48, 184, 0.12),
-    4px 4px 0 rgba(80, 20, 60, 0.1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7) !important;
+    0 0 0 1px rgba(36, 70, 224, 0.14),
+    4px 4px 0 rgba(20, 26, 58, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='header'], [data-code-block-banner]) {
-  border-bottom-color: rgba(136, 112, 176, 0.26) !important;
-  background: linear-gradient(180deg, rgba(126, 14, 228, 0.03), rgba(126, 14, 228, 0.008)) !important;
-  color: #5a5374 !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='header'], [data-code-block-banner]) {
+  border-bottom-color: rgba(36, 70, 224, 0.22) !important;
+  background: linear-gradient(180deg, rgba(36, 70, 224, 0.04), rgba(36, 70, 224, 0.01)) !important;
+  color: #45527d !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='language'], [class*='infostring']) {
-  color: #6b6488 !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='language'], [class*='infostring']) {
+  color: #4f5e8c !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='language'], [class*='infostring'])::before {
-  background: rgba(136, 112, 176, 0.45);
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='language'], [class*='infostring'])::before {
+  background: rgba(36, 70, 224, 0.55);
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='header'], [data-code-block-banner]) button {
-  border-color: rgba(136, 112, 176, 0.3) !important;
-  color: #6b6488 !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='header'], [data-code-block-banner]) button {
+  border-color: rgba(36, 70, 224, 0.3) !important;
+  color: #4f5e8c !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='header'], [data-code-block-banner]) button:hover {
-  border-color: rgba(136, 112, 176, 0.5) !important;
-  background: rgba(126, 14, 228, 0.06) !important;
-  color: #3a3350 !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .md-code-block :is([class*='header'], [data-code-block-banner]) button:hover {
+  border-color: rgba(36, 70, 224, 0.55) !important;
+  background: rgba(36, 70, 224, 0.08) !important;
+  color: #141a3a !important;
 }
 /* 代码块：长行在卡片内横向滚动，不折行（宿主默认 pre-wrap） */
-html[data-dsh-closure-skin] .md-code-block {
+html[data-dsh-nascence-skin] .md-code-block {
   --dsl-code-block-line-white-space: pre;
 }
-html[data-dsh-closure-skin] .md-code-block :where(pre) {
+html[data-dsh-nascence-skin] .md-code-block :where(pre) {
   overflow-x: auto !important;
   overflow-y: hidden !important;
 }
-html[data-dsh-closure-skin] .md-code-block :where(pre, code),
-html[data-dsh-closure-skin] .md-code-block :where(pre) code > .line {
+html[data-dsh-nascence-skin] .md-code-block :where(pre, code),
+html[data-dsh-nascence-skin] .md-code-block :where(pre) code > .line {
   white-space: pre !important;
   overflow-wrap: normal !important;
   word-break: normal !important;
 }
 /* 行号槽：字体必须等宽、去掉字距，否则 4 位以上行号会超出 ch 宽度而换行 */
-html[data-dsh-closure-skin] .md-code-block,
-html[data-dsh-closure-skin] .md-code-block :where(pre, code) {
+html[data-dsh-nascence-skin] .md-code-block,
+html[data-dsh-nascence-skin] .md-code-block :where(pre, code) {
   letter-spacing: 0 !important;
-  font-family: var(--cl-font-mono) !important;
+  font-family: var(--tn-font-mono) !important;
   font-variant-numeric: tabular-nums;
 }
-html[data-dsh-closure-skin] .md-code-block :where(pre) code > .line::before {
-  font-family: var(--cl-font-mono) !important;
+html[data-dsh-nascence-skin] .md-code-block :where(pre) code > .line::before {
+  font-family: var(--tn-font-mono) !important;
   letter-spacing: 0 !important;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) .md-code-block pre {
+}html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) .md-code-block pre {
   background:
-    repeating-linear-gradient(180deg, rgba(126, 14, 228, 0.018) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #faf8ff, #f3effa) !important;
-  color: #3a3350 !important;
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.015) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #f8faff, #eef2fb) !important;
+  color: #141a3a !important;
   box-shadow: none !important;
 }
 
 /* ———— 像素分割线：完成状态行 / markdown hr ———— */
-html[data-dsh-closure-skin] [class*='hE4tRW_root'] {
+html[data-dsh-nascence-skin] [class*='hE4tRW_root'] {
   position: relative !important;
   border-bottom: 0 !important;
 }
-html[data-dsh-closure-skin] [class*='hE4tRW_root']::after {
+html[data-dsh-nascence-skin] [class*='hE4tRW_root']::after {
   content: '';
   position: absolute;
   left: 0;
@@ -1403,19 +1434,19 @@ html[data-dsh-closure-skin] [class*='hE4tRW_root']::after {
   bottom: 0;
   height: 3px;
   pointer-events: none;
-  background: repeating-linear-gradient(90deg, var(--cl-px-line) 0 9px, transparent 9px 10px);
+  background: repeating-linear-gradient(90deg, var(--tn-px-line) 0 9px, transparent 9px 10px);
   opacity: 0.9;
 }
-html[data-dsh-closure-skin] [data-slot='conversation'] hr,
-html[data-dsh-closure-skin] hr {
+html[data-dsh-nascence-skin] [data-slot='conversation'] hr,
+html[data-dsh-nascence-skin] hr {
   height: 2px !important;
   border: 0 !important;
-  background: repeating-linear-gradient(90deg, var(--cl-px-line) 0 6px, transparent 6px 7px) !important;
+  background: repeating-linear-gradient(90deg, var(--tn-px-line) 0 6px, transparent 6px 7px) !important;
   opacity: 0.9;
 }
 
 /* ———— 新会话首屏标题：先隐藏宿主文本，再用伪元素显示随机句 ———— */
-html[data-dsh-closure-skin] [class*='titleGroup'] > span:first-child {
+html[data-dsh-nascence-skin] [class*='titleGroup'] > span:first-child {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   font-size: 0 !important;
@@ -1423,8 +1454,8 @@ html[data-dsh-closure-skin] [class*='titleGroup'] > span:first-child {
   line-height: 1.3 !important;
   white-space: normal !important;
 }
-html[data-dsh-closure-skin] [class*='titleGroup'] > span:first-child::before {
-  content: var(--cl-hero-label, '');
+html[data-dsh-nascence-skin] [class*='titleGroup'] > span:first-child::before {
+  content: var(--tn-hero-label, '');
   display: inline-block;
   font-size: clamp(20px, 2.2vw, 26px);
   line-height: 1.3;
@@ -1432,7 +1463,7 @@ html[data-dsh-closure-skin] [class*='titleGroup'] > span:first-child::before {
   -webkit-text-fill-color: currentColor;
   text-align: center;
 }
-html[data-dsh-closure-skin] [class*='titleGroup'] > span:first-child::after {
+html[data-dsh-nascence-skin] [class*='titleGroup'] > span:first-child::after {
   content: '▍';
   font-size: clamp(20px, 2.2vw, 26px);
   line-height: 1.3;
@@ -1440,59 +1471,60 @@ html[data-dsh-closure-skin] [class*='titleGroup'] > span:first-child::after {
   -webkit-text-fill-color: currentColor;
   opacity: 0;
 }
-html[data-dsh-closure-skin] [class*='titleGroup'] > span:first-child[data-cl-hero-typing]::after {
+html[data-dsh-nascence-skin] [class*='titleGroup'] > span:first-child[data-tn-hero-typing]::after {
   opacity: 1;
-  animation: cl-hero-caret 0.8s steps(2) infinite;
+  animation: tn-hero-caret 0.8s steps(2) infinite;
 }
-@keyframes cl-hero-caret {
+@keyframes tn-hero-caret {
   50% { opacity: 0; }
 }
 
 /* ———— 深度求索中：绝对定位覆盖，保持单行并沿用宿主蓝色 ———— */
-html[data-dsh-closure-skin] [class*='runningText'] {
+html[data-dsh-nascence-skin] [class*='runningText'] {
   position: relative;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   background: none !important;
 }
-html[data-dsh-closure-skin] [class*='runningText'] * {
+html[data-dsh-nascence-skin] [class*='runningText'] * {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   background: none !important;
 }
-html[data-dsh-closure-skin] [class*='runningText']::before {
-  content: var(--cl-running-label, '深度求索中') var(--cl-running-suffix, '');
+html[data-dsh-nascence-skin] [class*='runningText']::before {
+  content: var(--tn-running-label, '深度求索中') var(--tn-running-suffix, '');
   position: absolute;
   left: 0;
   top: 50%;
   transform: translateY(-50%);
   font-size: var(--dsh-content-font-size-secondary, 13px);
   line-height: 1.4;
-  color: var(--dsw-alias-label-deep-diving, var(--cl-blue));
+  color: var(--dsw-alias-label-deep-diving, var(--tn-blue));
   -webkit-text-fill-color: currentColor;
   white-space: nowrap;
   pointer-events: none;
 }
-html[data-dsh-closure-skin] [class*='runningIcon'] {
+html[data-dsh-nascence-skin] [class*='runningIcon'] {
   width: 26px !important;
   height: 26px !important;
   background: url('${ICON_RUNNING_TAIL}') center / contain no-repeat;
+  filter: hue-rotate(-30deg) saturate(1.15);
 }
-html[data-dsh-closure-skin] [class*='runningIcon'] > * {
+html[data-dsh-nascence-skin] [class*='runningIcon'] > * {
   opacity: 0 !important;
 }
 
 /* ———— 顶面板暗纹：线缆图 alpha 遮罩，低透明度覆盖 ———— */
-html[data-dsh-closure-skin] [class*='an3WzG_header']:not([class*='headerBlank']) {
+html[data-dsh-nascence-skin] [class*='an3WzG_header']:not([class*='headerBlank']) {
   position: relative;
 }
-html[data-dsh-closure-skin] [class*='an3WzG_header']:not([class*='headerBlank'])::before {
+html[data-dsh-nascence-skin] [class*='an3WzG_header']:not([class*='headerBlank'])::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(175, 160, 215, 0.24), rgba(175, 160, 215, 0.08));
+  background: linear-gradient(180deg, rgba(91, 123, 255, 0.24), rgba(140, 107, 255, 0.08));
   -webkit-mask-image: url('${ICON_WIRELINE}');
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: right -18px center;
@@ -1501,162 +1533,160 @@ html[data-dsh-closure-skin] [class*='an3WzG_header']:not([class*='headerBlank'])
   mask-repeat: no-repeat;
   mask-position: right -18px center;
   mask-size: 220px auto;
-  opacity: 0.38;
+  opacity: 0.36;
 }
-html[data-dsh-closure-skin] [class*='an3WzG_header']:not([class*='headerBlank']) > * {
+html[data-dsh-nascence-skin] [class*='an3WzG_header']:not([class*='headerBlank']) > * {
   position: relative;
   z-index: 1;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='an3WzG_header']:not([class*='headerBlank'])::before {
-  background: linear-gradient(180deg, rgba(70, 55, 95, 0.18), rgba(70, 55, 95, 0.06));
-  opacity: 0.4;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='an3WzG_header']:not([class*='headerBlank'])::before {
+  background: linear-gradient(180deg, rgba(36, 70, 224, 0.16), rgba(36, 70, 224, 0.05));
+  opacity: 0.38;
 }
 
-/* ———— 设置面板：蓝色像素标题栏 + 紫边青线外框 ———— */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] {
+/* ———— 设置面板：钴蓝标题栏 + 深空外框 ———— */
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] {
   box-sizing: border-box !important;
   position: relative !important;
   overflow: hidden !important;
-  border: 1px solid var(--cl-retro-window-border) !important;
+  border: 1px solid var(--tn-retro-window-border) !important;
   border-radius: 0 !important;
-  background: var(--cl-retro-window-surface) !important;
+  background: var(--tn-retro-window-surface) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(53, 224, 208, 0.4),
-    0 0 0 1px rgba(5, 6, 15, 0.9),
-    0 0 16px rgba(126, 14, 228, 0.2) !important;
-  --dsw-alias-bg-layer-1: rgba(18, 20, 42, 0.72);
-  --dsw-alias-bg-layer-2: rgba(12, 14, 30, 0.92);
-  --dsw-alias-border-l1: rgba(126, 14, 228, 0.25);
-  --dsw-alias-border-l2: rgba(126, 14, 228, 0.36);
+    inset 0 0 0 1px rgba(91, 123, 255, 0.38),
+    0 0 0 1px rgba(10, 14, 36, 0.92),
+    0 0 22px rgba(140, 107, 255, 0.22) !important;
+  --dsw-alias-bg-layer-1: rgba(17, 24, 66, 0.78);
+  --dsw-alias-bg-layer-2: rgba(12, 17, 46, 0.92);
+  --dsw-alias-border-l1: rgba(91, 123, 255, 0.24);
+  --dsw-alias-border-l2: rgba(91, 123, 255, 0.36);
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings']::before {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings']::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
   height: 54px;
   z-index: 0;
   pointer-events: none;
-  background: var(--cl-retro-titlebar);
-  border-bottom: 1px solid var(--cl-retro-window-border);
+  background: var(--tn-retro-titlebar);
+  border-bottom: 1px solid var(--tn-retro-window-border);
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] > * {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] > * {
   position: relative;
   z-index: 1;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='navTitle'] {
-  color: #ffffff !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='navTitle'] {
+  color: #e8ecf8 !important;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='close'] {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='close'] {
   width: 22px !important;
   height: 22px !important;
   min-width: 22px !important;
   padding: 0 !important;
-  border: 2px solid #35e0d0 !important;
+  border: 2px solid #f5d76e !important;
   border-radius: 0 !important;
-  background: #ff2e63 !important;
-  color: #35e0d0 !important;
+  background: #2446e0 !important;
+  color: #f5d76e !important;
   box-shadow:
-    2px 2px 0 #05060f,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18) !important;
+    2px 2px 0 #0a0e24,
+    inset 0 0 0 1px rgba(232, 236, 248, 0.18) !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='close']:hover {
-  background: #ff4a78 !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='close']:hover {
+  background: #3c5eff !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='close'] svg {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='close'] svg {
   width: 12px;
   height: 12px;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='actions'] button {
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='actions'] button {
+  border: 1px solid rgba(232, 236, 248, 0.28) !important;
   border-radius: 0 !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #ffffff !important;
+  background: rgba(232, 236, 248, 0.08) !important;
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] nav {
-  background: var(--cl-retro-nav-surface);
-  border-right: 1px solid rgba(200, 80, 150, 0.28);
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] nav {
+  background: var(--tn-retro-nav-surface);
+  border-right: 1px solid rgba(91, 123, 255, 0.26);
   padding: 10px 8px 16px;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='navCell'] {
-  color: #cfc2e0 !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='navCell'] {
+  color: #bcc8e7 !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='navCell']:hover {
-  background: rgba(200, 80, 150, 0.08) !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='navCell']:hover {
+  background: rgba(91, 123, 255, 0.12) !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='navCell'][class*='active'] {
-  color: #f0dff8 !important;
-  background: linear-gradient(180deg, rgba(126, 14, 228, 0.28), rgba(30, 14, 45, 0.95)) !important;
-  border: 1px solid rgba(210, 90, 170, 0.42);
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='navCell'][class*='active'] {
+  color: #e8ecf8 !important;
+  background: linear-gradient(180deg, rgba(59, 93, 255, 0.52), rgba(22, 45, 158, 0.88)) !important;
+  border: 1px solid rgba(91, 123, 255, 0.65);
   box-shadow:
-    inset 0 0 0 1px rgba(53, 224, 208, 0.1),
-    2px 2px 0 #05060f !important;
+    inset 0 0 0 1px rgba(140, 107, 255, 0.2),
+    2px 2px 0 #0a0e24 !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] {
   background: transparent;
   padding-top: 18px !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] {
-  border-color: var(--cl-retro-window-border) !important;
-  background: var(--cl-retro-window-surface) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] {
+  border-color: var(--tn-retro-window-border) !important;
+  background: var(--tn-retro-window-surface) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(53, 160, 208, 0.35),
-    0 0 0 1px rgba(43, 48, 184, 0.15),
-    0 0 26px rgba(126, 14, 228, 0.18) !important;
-  --dsw-alias-bg-layer-1: rgba(255, 255, 255, 0.82);
-  --dsw-alias-bg-layer-2: rgba(246, 242, 252, 0.96);
-  --dsw-alias-border-l1: rgba(126, 14, 228, 0.16);
-  --dsw-alias-border-l2: rgba(126, 14, 228, 0.24);
+    inset 0 0 0 1px rgba(91, 123, 255, 0.3),
+    0 0 0 1px rgba(36, 70, 224, 0.14),
+    0 0 26px rgba(91, 123, 255, 0.16) !important;
+  --dsw-alias-bg-layer-1: rgba(255, 255, 255, 0.86);
+  --dsw-alias-bg-layer-2: rgba(238, 242, 252, 0.96);
+  --dsw-alias-border-l1: rgba(36, 70, 224, 0.16);
+  --dsw-alias-border-l2: rgba(36, 70, 224, 0.24);
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] nav {
-  background: var(--cl-retro-nav-surface);
-  border-right-color: rgba(176, 24, 106, 0.2);
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] nav {
+  background: var(--tn-retro-nav-surface);
+  border-right-color: rgba(36, 70, 224, 0.18);
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] [class*='navCell'] {
-  color: #3a205a !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] [class*='navCell'] {
+  color: #141a3a !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] [class*='navCell']:hover {
-  background: rgba(176, 24, 106, 0.06) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] [class*='navCell']:hover {
+  background: rgba(36, 70, 224, 0.08) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] [class*='navCell'][class*='active'] {
-  color: #5a1f63 !important;
-  background: linear-gradient(180deg, #f3dcf0, #e3d2fa) !important;
-  border-color: rgba(176, 24, 106, 0.3) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] [class*='navCell'][class*='active'] {
+  color: #141a3a !important;
+  background: linear-gradient(180deg, #dce5ff, #c8d7ff) !important;
+  border-color: rgba(36, 70, 224, 0.45) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
-    2px 2px 0 rgba(80, 20, 60, 0.12) !important;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    2px 2px 0 rgba(20, 26, 58, 0.12) !important;
 }
 
-/* 右栏里每个标签页的承载格（dockkit pane）也补一层不透明底：
-   文件预览 / 代码查看器这类 body 自己没底色，靠它兜住，避免透出下面的页面 */
-html[data-dsh-closure-skin] [data-dockkit-pane] {
-  background: #0d0f1e !important;
+/* 右栏里每个标签页的承载格（dockkit pane）也补一层不透明底 */
+html[data-dsh-nascence-skin] [data-dockkit-pane] {
+  background: #0c1130 !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-dockkit-pane] {
-  background: #f2f2f7 !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-dockkit-pane] {
+  background: #eef1fa !important;
 }
-/* 右栏整列的不透明底：不管是「开始页」、图片预览、浏览器还是终端，
-   所有标签页都落在这层上，不会再透出下面的对话 */
-html[data-dsh-closure-skin] [data-sidebar-right-open] {
-  background: linear-gradient(180deg, #171830 0%, #101226 38%, #0a0b16 100%) !important;
+/* 右栏整列的不透明底 */
+html[data-dsh-nascence-skin] [data-sidebar-right-open] {
+  background: linear-gradient(180deg, #111842 0%, #0d1336 42%, #0a0e24 100%) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] {
-  background: linear-gradient(180deg, #faf8ff 0%, #f2f2f7 45%, #eceaf2 100%) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] {
+  background: linear-gradient(180deg, #f8faff 0%, #eef1fa 48%, #e4eaf8 100%) !important;
 }
 /* 右栏全屏时，对话头部那一排按钮本来就被盖在下面了：
    这里把「更多操作」这类头部动作直接藏掉，避免它浮在右栏之上。 */
-html[data-dsh-closure-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='更多操作'],
-html[data-dsh-closure-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='More actions'],
-html[data-dsh-closure-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='その他の操作'],
-html[data-dsh-closure-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='Más acciones'],
-html[data-dsh-closure-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='Autres actions'],
-html[data-dsh-closure-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='Weitere Aktionen'] {
+html[data-dsh-nascence-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='更多操作'],
+html[data-dsh-nascence-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='More actions'],
+html[data-dsh-nascence-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='その他の操作'],
+html[data-dsh-nascence-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='Más acciones'],
+html[data-dsh-nascence-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='Autres actions'],
+html[data-dsh-nascence-skin]:has([data-sidebar-right-panel='fullscreen']) [aria-label*='Weitere Aktionen'] {
   visibility: hidden !important;
   pointer-events: none !important;
 }
 /* 开始页：复用设置页的内容表面，但直接铺满整个右栏（不再是浮起来的卡片） */
-html[data-dsh-closure-skin] [data-sidebar-right-guide] {
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] {
   box-sizing: border-box;
   position: relative;
   overflow: auto;
@@ -1669,80 +1699,81 @@ html[data-dsh-closure-skin] [data-sidebar-right-guide] {
   gap: 12px !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: var(--cl-retro-content-surface) !important;
+  background: var(--tn-retro-content-surface) !important;
   box-shadow: none !important;
 }
 /* 开始页顶部的大图标：换成用户提供的立体方块图（隐藏原来的罗盘 svg） */
-html[data-dsh-closure-skin] [data-sidebar-right-guide] [class*='hero'] {
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] [class*='hero'] {
   display: block !important;
   width: 72px !important;
   height: 64px !important;
   margin: 0 auto 14px !important;
   background: url('${ICON_GUIDE_HERO}') center / contain no-repeat;
   image-rendering: pixelated;
+  filter: hue-rotate(-32deg) saturate(1.1) drop-shadow(0 0 10px rgba(91, 123, 255, 0.45));
 }
-html[data-dsh-closure-skin] [data-sidebar-right-guide] [class*='hero'] > * {
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] [class*='hero'] > * {
   display: none !important;
 }
 /* 它外层那一格也要铺上同一张底，否则栏边会露出下面一层的画面 */
-html[data-dsh-closure-skin] :has(> [data-sidebar-right-guide]) {
+html[data-dsh-nascence-skin] :has(> [data-sidebar-right-guide]) {
   padding: 0 !important;
-  background: var(--cl-retro-content-surface) !important;
+  background: var(--tn-retro-content-surface) !important;
 }
-html[data-dsh-closure-skin] [data-sidebar-right-guide] > * {
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] > * {
   position: relative;
   z-index: 1;
 }
 /* 用宿主的 data-sidebar-right-guide-entry 定位入口按钮：不依赖类名与前缀层级，
    宿主换类名/包一层容器都不会失效 */
-html[data-dsh-closure-skin] [data-sidebar-right-guide] [data-sidebar-right-guide-entry],
-html[data-dsh-closure-skin] [data-sidebar-right-guide] button[aria-haspopup='menu']:not([data-sidebar-right-guide-entry] *) {
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] [data-sidebar-right-guide-entry],
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] button[aria-haspopup='menu']:not([data-sidebar-right-guide-entry] *) {
   min-height: 86px !important;
-  border: 1px solid var(--cl-retro-card-border) !important;
-  border-top: 3px solid var(--cl-retro-card-top) !important;
+  border: 1px solid var(--tn-retro-card-border) !important;
+  border-top: 3px solid var(--tn-retro-card-top) !important;
   border-radius: 0 !important;
-  background: var(--cl-retro-card-surface) !important;
-  color: #eadff5 !important;
-  box-shadow: var(--cl-retro-card-shadow) !important;
+  background: var(--tn-retro-card-surface) !important;
+  color: #e8ecf8 !important;
+  box-shadow: var(--tn-retro-card-shadow) !important;
   transform: none !important;
 }
-html[data-dsh-closure-skin] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]:is(:hover, :focus-visible),
-html[data-dsh-closure-skin] [data-sidebar-right-guide] button[aria-haspopup='menu']:not([data-sidebar-right-guide-entry] *):is(:hover, :focus-visible) {
-  border-color: rgba(53, 224, 208, 0.42) !important;
-  border-top-color: #ff8ac8 !important;
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] [data-sidebar-right-guide-entry]:is(:hover, :focus-visible),
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] button[aria-haspopup='menu']:not([data-sidebar-right-guide-entry] *):is(:hover, :focus-visible) {
+  border-color: rgba(91, 123, 255, 0.65) !important;
+  border-top-color: #f5d76e !important;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, rgba(190, 80, 140, 0.2), rgba(60, 54, 140, 0.2)) !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(36, 70, 224, 0.24), rgba(140, 107, 255, 0.2)) !important;
 }
-html[data-dsh-closure-skin] [data-sidebar-right-guide] kbd {
-  border: 1px solid rgba(53, 224, 208, 0.48) !important;
+html[data-dsh-nascence-skin] [data-sidebar-right-guide] kbd {
+  border: 1px solid rgba(245, 215, 110, 0.55) !important;
   border-radius: 0 !important;
-  background: rgba(5, 4, 15, 0.72) !important;
-  color: #69efe1 !important;
-  box-shadow: inset 0 0 0 1px rgba(126, 14, 228, 0.22) !important;
+  background: rgba(10, 14, 36, 0.78) !important;
+  color: #f5d76e !important;
+  box-shadow: inset 0 0 0 1px rgba(91, 123, 255, 0.26) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-guide] {
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-guide] {
   box-shadow:
-    inset 0 0 0 1px rgba(53, 160, 208, 0.24),
-    4px 4px 0 rgba(80, 20, 60, 0.12) !important;
+    inset 0 0 0 1px rgba(36, 70, 224, 0.2),
+    4px 4px 0 rgba(20, 26, 58, 0.1) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-guide] [data-sidebar-right-guide-entry],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-guide] button[aria-haspopup='menu']:not([data-sidebar-right-guide-entry] *) {
-  color: #3a205a !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-guide] [data-sidebar-right-guide-entry],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-guide] button[aria-haspopup='menu']:not([data-sidebar-right-guide-entry] *) {
+  color: #141a3a !important;
 }
 @media (min-width: 768px) {
-  html[data-dsh-closure-skin] [data-shortcut-modal='settings'] {
+  html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] {
     grid-template-rows: 40px minmax(0, 1fr) !important;
   }
-  html[data-dsh-closure-skin] [data-shortcut-modal='settings']::before {
+  html[data-dsh-nascence-skin] [data-shortcut-modal='settings']::before {
     height: 40px;
   }
-  html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='navTitle'] {
+  html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='navTitle'] {
     padding: 10px 12px 6px 20px !important;
     font-size: 15px !important;
     line-height: 22px !important;
   }
-  html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='header'] {
+  html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='header'] {
     height: 40px !important;
     padding: 8px 12px 6px 10px !important;
     align-items: center !important;
@@ -1752,41 +1783,41 @@ html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-g
 /* ———— 设置内容：回归宿主默认组件 ————
    皮肤只负责：内容区背景、配色（由 body 级 --dsw-* token 继承）、字体，
    以及开关/滑块的像素样式；卡片 / 按钮 / 输入框 / 下拉 / 标签一律跟随宿主原生。 */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] {
-  background: var(--cl-retro-content-surface) !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] {
+  background: var(--tn-retro-content-surface) !important;
 }
 
-/* —— 开关（滑块）：保留像素轨道 + 方块钮 —— */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] {
-  --cl-sw-line: rgba(200, 120, 190, 0.34);
-  --cl-sw-line-hover: rgba(255, 120, 190, 0.55);
-  --cl-sw-bg: linear-gradient(180deg, #2a1238, #120a20);
-  --cl-sw-bg-on: linear-gradient(180deg, #b83a8f, #6a3fd6);
-  --cl-sw-knob: linear-gradient(135deg, #ffffff 0%, #e6dcff 45%, #b9a5e0 100%);
-  --cl-sw-knob-on: linear-gradient(180deg, #ffd0ea 0%, #ff3ea5 100%);
-  --cl-sw-shadow: rgba(0, 0, 0, 0.34);
+/* —— 开关（滑块）：保留像素轨道 + 方块钮，配色改为钴蓝/吸积紫/星金 —— */
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] {
+  --tn-sw-line: rgba(91, 123, 255, 0.36);
+  --tn-sw-line-hover: rgba(91, 123, 255, 0.65);
+  --tn-sw-bg: linear-gradient(180deg, #111842, #0a0e24);
+  --tn-sw-bg-on: linear-gradient(180deg, #3c5eff, #2446e0);
+  --tn-sw-knob: linear-gradient(135deg, #ffffff 0%, #e8ecf8 45%, #aab8dd 100%);
+  --tn-sw-knob-on: linear-gradient(180deg, #fff5c8 0%, #f5d76e 100%);
+  --tn-sw-shadow: rgba(10, 14, 36, 0.45);
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] {
-  --cl-sw-line: rgba(176, 24, 106, 0.24);
-  --cl-sw-line-hover: rgba(176, 24, 106, 0.42);
-  --cl-sw-bg: linear-gradient(180deg, #ffffff, #f1e7ff);
-  --cl-sw-bg-on: linear-gradient(180deg, #ffb3d8, #c3a4ff);
-  --cl-sw-knob: linear-gradient(135deg, #ffffff, #f3ecff 45%, #cbb8ef);
-  --cl-sw-knob-on: linear-gradient(180deg, #ffffff, #ff8ac8);
-  --cl-sw-shadow: rgba(80, 20, 60, 0.12);
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] {
+  --tn-sw-line: rgba(36, 70, 224, 0.28);
+  --tn-sw-line-hover: rgba(36, 70, 224, 0.5);
+  --tn-sw-bg: linear-gradient(180deg, #ffffff, #e8ecf8);
+  --tn-sw-bg-on: linear-gradient(180deg, #5b7bff, #2446e0);
+  --tn-sw-knob: linear-gradient(135deg, #ffffff, #eff2fb 45%, #c5d1f0);
+  --tn-sw-knob-on: linear-gradient(180deg, #ffffff, #f5d76e);
+  --tn-sw-shadow: rgba(20, 26, 58, 0.14);
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch'] {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch'] {
   position: relative !important;
   width: 44px !important;
   height: 24px !important;
   padding: 0 !important;
-  border: 1px solid var(--cl-sw-line) !important;
+  border: 1px solid var(--tn-sw-line) !important;
   border-radius: 0 !important;
-  background: var(--cl-sw-bg) !important;
-  box-shadow: 2px 2px 0 var(--cl-sw-shadow) !important;
+  background: var(--tn-sw-bg) !important;
+  box-shadow: 2px 2px 0 var(--tn-sw-shadow) !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch'] > *:last-child:empty,
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:not(:has(> *))::after {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch'] > *:last-child:empty,
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:not(:has(> *))::after {
   content: '' !important;
   position: absolute !important;
   top: 2px !important;
@@ -1795,25 +1826,25 @@ html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] 
   height: 18px !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: var(--cl-sw-knob) !important;
+  background: var(--tn-sw-knob) !important;
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7), inset -1px -1px 0 rgba(80, 50, 120, 0.45) !important;
   transition: transform 120ms ease-out;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:is([aria-checked='true'], [aria-pressed='true']) {
-  background: var(--cl-sw-bg-on) !important;
-  border-color: #ff3ea5 !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:is([aria-checked='true'], [aria-pressed='true']) {
+  background: var(--tn-sw-bg-on) !important;
+  border-color: #5b7bff !important;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:is([aria-checked='true'], [aria-pressed='true']) > *:last-child:empty {
-  background: var(--cl-sw-knob-on) !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:is([aria-checked='true'], [aria-pressed='true']) > *:last-child:empty {
+  background: var(--tn-sw-knob-on) !important;
   transform: translateX(20px);
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:not(:has(> *)):is([aria-checked='true'], [aria-pressed='true'])::after {
-  background: var(--cl-sw-knob-on) !important;
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch']:not(:has(> *)):is([aria-checked='true'], [aria-pressed='true'])::after {
+  background: var(--tn-sw-knob-on) !important;
   transform: translateX(20px);
 }
 
 /* 本插件自己的设置卡片：按宿主原生设置卡片的样子画，只保留开关滑块的像素样式 */
-.clsk-page {
+.tnsk-page {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1821,23 +1852,23 @@ html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] 
   padding: 0 0 24px;
   box-sizing: border-box;
 }
-.clsk-head { display: flex; flex-direction: column; gap: 4px; }
-.clsk-heading {
+.tnsk-head { display: flex; flex-direction: column; gap: 4px; }
+.tnsk-heading {
   font-size: 16px;
   font-weight: 600;
   color: var(--dsw-alias-label-primary, inherit);
 }
-.clsk-sub {
+.tnsk-sub {
   font-size: 12px;
   color: var(--dsw-alias-label-tertiary, inherit);
 }
-.clsk-card {
+.tnsk-card {
   background: var(--dsw-alias-card-fill, var(--dsw-alias-bg-layer-1));
   border: 1px solid var(--dsw-alias-border-l1);
   border-radius: var(--dsw-radius-xl, 12px);
   overflow: hidden;
 }
-.clsk-row {
+.tnsk-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1845,17 +1876,17 @@ html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] 
   padding: 14px 16px;
   border-bottom: 1px solid var(--dsw-alias-border-l2, rgba(255, 255, 255, 0.08));
 }
-.clsk-row:last-child { border-bottom: 0; }
-.clsk-text { display: flex; flex-direction: column; gap: 2px; }
-.clsk-title {
+.tnsk-row:last-child { border-bottom: 0; }
+.tnsk-text { display: flex; flex-direction: column; gap: 2px; }
+.tnsk-title {
   font-size: 13px;
   color: var(--dsw-alias-label-primary, inherit);
 }
-.clsk-desc {
+.tnsk-desc {
   font-size: 12px;
   color: var(--dsw-alias-label-tertiary, inherit);
 }
-.clsk-select {
+.tnsk-select {
   flex: 0 0 auto;
   min-width: 160px;
   padding: 6px 10px;
@@ -1867,27 +1898,28 @@ html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] 
   border-radius: 8px;
   outline: none;
 }
-.clsk-select:focus-visible {
-  border-color: var(--dsw-alias-border-selected, var(--dsw-alias-brand-primary, #7e0ee4));
+.tnsk-select:focus-visible {
+  border-color: var(--dsw-alias-border-selected, #5b7bff);
+  box-shadow: 0 0 0 2px rgba(91, 123, 255, 0.35);
 }
-.clsk-select:disabled { opacity: 0.5; }
-.clsk-switch {
+.tnsk-select:disabled { opacity: 0.5; }
+.tnsk-switch {
   flex: 0 0 auto;
   position: relative;
   width: 44px;
   height: 24px;
   padding: 0;
-  border: 1px solid var(--cl-sw-line, rgba(200, 120, 190, 0.34));
+  border: 1px solid var(--tn-sw-line, rgba(91, 123, 255, 0.36));
   border-radius: 0;
-  background: var(--cl-sw-bg, #1c0d2c);
-  box-shadow: 2px 2px 0 var(--cl-sw-shadow, rgba(0, 0, 0, 0.34));
+  background: var(--tn-sw-bg, #111842);
+  box-shadow: 2px 2px 0 var(--tn-sw-shadow, rgba(10, 14, 36, 0.45));
   cursor: pointer;
 }
-.clsk-switch.is-on {
-  border-color: #ff3ea5;
-  background: var(--cl-sw-bg-on, #b83a8f);
+.tnsk-switch.is-on {
+  border-color: #5b7bff;
+  background: var(--tn-sw-bg-on, #2446e0);
 }
-.clsk-knob {
+.tnsk-knob {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -1895,62 +1927,62 @@ html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] 
   height: 18px;
   border: 0;
   border-radius: 0;
-  background: var(--cl-sw-knob, #e6dcff);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7), inset -1px -1px 0 rgba(80, 50, 120, 0.45);
+  background: var(--tn-sw-knob, #e8ecf8);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.72), inset -1px -1px 0 rgba(20, 26, 58, 0.45);
   transition: transform 120ms ease-out, background-color 120ms ease-out;
 }
-.clsk-switch.is-on .clsk-knob {
+.tnsk-switch.is-on .tnsk-knob {
   transform: translateX(20px);
-  background: var(--cl-sw-knob-on, #ffd0ea);
+  background: var(--tn-sw-knob-on, #f5d76e);
 }
 
 /* ———— 设置页控件：圆角统一换成「小半径 + 直线硬倒角（bevel）」 ————
    只改形状，不新增边框/底色/阴影。用逗号列表而不是 :is()，避免不同元素互相抬特异性。 */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] button,
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='button'],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] select,
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] input,
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] textarea,
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='tag' i],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='chip' i],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='badge' i],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='pill' i],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='stepper'],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='themeCube' i] {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] button,
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='button'],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] select,
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] input,
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] textarea,
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='tag' i],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='chip' i],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='badge' i],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='pill' i],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='stepper'],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='themeCube' i] {
   border-radius: var(--dsw-radius-sm, 3px) !important;
   corner-shape: bevel;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='tile' i],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='search' i] {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='tile' i],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='search' i] {
   border-radius: var(--dsw-radius-lg, 6px) !important;
   corner-shape: bevel;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch'],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] button.clsk-switch {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [role='switch'],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] button.tnsk-switch {
   border-radius: var(--dsw-radius-xs, 2px) !important;
   corner-shape: bevel;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='navCell'] {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='navCell'] {
   corner-shape: bevel;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='actions'] button {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='actions'] button {
   border-radius: var(--dsw-radius-sm, 3px) !important;
   corner-shape: bevel;
 }
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] button,
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] [role='button'],
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] select,
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] input {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] button,
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] [role='button'],
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] select,
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] [class*='card' i] input {
   border-radius: var(--dsw-radius-xs, 2px) !important;
 }
 
 /* ———— 设置弹窗内部：给 bg-base 一个低对比兜底 ————
-   弹窗自己的底由 --cl-retro-window-surface 负责；
+   弹窗自己的底由 --tn-retro-window-surface 负责；
    内部组件（如插件市场的搜索行包裹层）如果用 --dsw-alias-bg-base 铺底，
    这里给一个半透明的同色系薄纱，让它和内容区背景只差一点点，
    而不是一块近黑、直角的硬板。 */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] {
   /* 宿主圆角 token：整族收小，所有用 var(--dsw-radius-*) 的组件自动跟上 */
   --dsw-radius-xs: 2px;
   --dsw-radius-sm: 3px;
@@ -1958,100 +1990,105 @@ html[data-dsh-closure-skin] [data-shortcut-modal='settings'] {
   --dsw-radius-lg: 6px;
   --dsw-radius-xl: 8px;
   --dsw-radius-panel: 10px;
-  --cl-sel-solid: #2b30b8;
+  --tn-sel-solid: #2446e0;
   /* 选中态导航项的圆角：交给同一族 token */
-  --cl-sel-radius: var(--dsw-radius-md, 4px);
-  --dsw-alias-bg-base: rgba(22, 24, 52, 0.6);
-  --dsw-alias-border-l2: rgba(190, 150, 255, 0.16);
-  --dsw-alias-border-l3: rgba(190, 150, 255, 0.22);
+  --tn-sel-radius: var(--dsw-radius-md, 4px);
+  --dsw-alias-bg-base: rgba(17, 24, 66, 0.65);
+  --dsw-alias-border-l2: rgba(91, 123, 255, 0.22);
+  --dsw-alias-border-l3: rgba(91, 123, 255, 0.32);
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] {
-  --cl-sel-solid: #c3dbff;
-  --dsw-alias-bg-base: rgba(255, 255, 255, 0.5);
-  --dsw-alias-border-l2: rgba(120, 40, 110, 0.14);
-  --dsw-alias-border-l3: rgba(120, 40, 110, 0.2);
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] {
+  --tn-sel-solid: #cad8ff;
+  --dsw-alias-bg-base: rgba(255, 255, 255, 0.6);
+  --dsw-alias-border-l2: rgba(36, 70, 224, 0.16);
+  --dsw-alias-border-l3: rgba(36, 70, 224, 0.24);
+}
+/* 设置页徽标/标签使用星金强调，焦点环统一使用 cobalt-hi */
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] :is([class*='tag' i], [class*='badge' i]) {
+  color: #f5d76e;
+  border: 1px solid rgba(245, 215, 110, 0.34);
+}
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-shortcut-modal='settings'] [class*='options'] :is([class*='tag' i], [class*='badge' i]) {
+  color: #8f6500;
+  border: 1px solid rgba(184, 134, 11, 0.34);
+  background: rgba(245, 215, 110, 0.22);
+}
+html[data-dsh-nascence-skin] :is(button, a, input, select, textarea, [role='switch'], [tabindex]):focus-visible {
+  outline: 2px solid #5b7bff !important;
+  outline-offset: 1px;
 }
 
 /* 市场搜索行的外层包裹：跟随控件的小倒角，避免直角硬块 */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] *:has(> [class*='tabSearchRow']) {
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] *:has(> [class*='tabSearchRow']) {
   border-radius: var(--dsw-radius-lg, 6px) !important;
   corner-shape: bevel;
 }
 
-/* ———— 主操作按钮：复用"选中"那套填充，规则只写一条 ————
-   --cl-sel-* 是皮肤里已经存在的选中语言（设置页侧边栏选中、列表选中、页签选中都用它）；
-   主按钮直接引用同一组 token，颜色/描边/投影只有一处定义。 */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='options'] :is(button, a):is(
+/* ———— 主操作按钮：钴蓝实底 + bevel 切角 ———— */
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='options'] :is(button, a):is(
   [class*='primary' i], [class*='recharge' i]
 ) {
-  border: 1px solid var(--cl-sel-edge) !important;
-  /* 选中语言是半透明渐变，叠在卡片上会显灰；垫一层同色实底，亮度对齐侧边栏选中 */
-  background-color: var(--cl-sel-solid, #2b30b8) !important;
-  background-image: var(--cl-sel-surface) !important;
-  color: var(--cl-sel-ink) !important;
-  box-shadow: var(--cl-sel-shadow) !important;
+  border: 1px solid var(--tn-sel-edge) !important;
+  background-color: var(--tn-sel-solid, #2446e0) !important;
+  background-image: var(--tn-sel-surface) !important;
+  color: var(--tn-sel-ink) !important;
+  box-shadow: var(--tn-sel-shadow) !important;
 }
 
-/* 设置页侧边栏选中项：与主按钮完全同一套填充（实底 + 扫描渐变 + 边 + 投影） */
-html[data-dsh-closure-skin] [data-shortcut-modal='settings'] [class*='navCell'][class*='active' i] {
-  background-color: var(--cl-sel-solid, #2b30b8) !important;
-  background-image: var(--cl-sel-surface) !important;
-  border-color: var(--cl-sel-edge) !important;
-  color: var(--cl-sel-ink) !important;
-  box-shadow: var(--cl-sel-shadow) !important;
+/* 设置页侧边栏选中项：与主按钮完全同一套填充 */
+html[data-dsh-nascence-skin] [data-shortcut-modal='settings'] [class*='navCell'][class*='active' i] {
+  background-color: var(--tn-sel-solid, #2446e0) !important;
+  background-image: var(--tn-sel-surface) !important;
+  border-color: var(--tn-sel-edge) !important;
+  color: var(--tn-sel-ink) !important;
+  box-shadow: var(--tn-sel-shadow) !important;
 }
 
-/* ———— 通用浮层 / 选中行 / 导航选中：跨页面复用的像素选中语言 ————
-   只用全局 token（--cl-retro-* / --cl-sel-*），不挂在 [data-shortcut-modal] 作用域下；
-   设置页自己的规则特异性更高，所以设置页视觉保持不变。 */
-
-/* 浮层：菜单 / 信息气泡 —— 紫边、斜切角、网格底、4px 硬阴影。
-   只认确定的浮层角色：role='menu'、role='tooltip'、会话信息浮窗的 hoverContent。
-   不把 role='listbox' 当浮层（它也可能是面板内的静态列表），也不按 popover 类名猜。 */
-html[data-dsh-closure-skin] :is([role='menu'], [role='tooltip'], [class*='hoverContent']) {
+/* ———— 通用浮层 / 选中行 / 导航选中 ———— */
+html[data-dsh-nascence-skin] :is([role='menu'], [role='tooltip'], [class*='hoverContent']) {
   box-sizing: border-box;
-  border: 2px solid rgba(136, 112, 176, 0.6) !important;
+  border: 2px solid rgba(91, 123, 255, 0.62) !important;
   border-radius: 6px !important;
   corner-shape: bevel;
   background:
-    linear-gradient(rgba(126, 14, 228, 0.08) 1px, transparent 1px) 0 0 / 100% 6px,
-    linear-gradient(90deg, rgba(126, 14, 228, 0.08) 1px, transparent 1px) 0 0 / 6px 100%,
-    var(--cl-retro-window-surface) !important;
+    linear-gradient(rgba(91, 123, 255, 0.07) 1px, transparent 1px) 0 0 / 100% 6px,
+    linear-gradient(90deg, rgba(91, 123, 255, 0.07) 1px, transparent 1px) 0 0 / 6px 100%,
+    var(--tn-retro-window-surface) !important;
   box-shadow:
-    0 0 0 1px #05060f,
-    4px 4px 0 rgba(0, 0, 0, 0.4),
-    0 0 18px rgba(126, 14, 228, 0.22) !important;
-  color: #e8e8f0;
+    0 0 0 1px #0a0e24,
+    4px 4px 0 rgba(10, 14, 36, 0.5),
+    0 0 18px rgba(140, 107, 255, 0.24) !important;
+  color: #e8ecf8;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) :is([role='menu'], [role='tooltip'], [class*='hoverContent']) {
-  border-color: rgba(126, 14, 228, 0.42) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) :is([role='menu'], [role='tooltip'], [class*='hoverContent']) {
+  border-color: rgba(36, 70, 224, 0.42) !important;
   background:
-    linear-gradient(rgba(126, 14, 228, 0.05) 1px, transparent 1px) 0 0 / 100% 6px,
-    linear-gradient(90deg, rgba(126, 14, 228, 0.05) 1px, transparent 1px) 0 0 / 6px 100%,
-    var(--cl-retro-window-surface) !important;
+    linear-gradient(rgba(36, 70, 224, 0.04) 1px, transparent 1px) 0 0 / 100% 6px,
+    linear-gradient(90deg, rgba(36, 70, 224, 0.04) 1px, transparent 1px) 0 0 / 6px 100%,
+    var(--tn-retro-window-surface) !important;
   box-shadow:
-    0 0 0 1px rgba(43, 48, 184, 0.12),
-    4px 4px 0 rgba(80, 20, 60, 0.12),
-    0 0 18px rgba(126, 14, 228, 0.14) !important;
-  color: #2a1038;
+    0 0 0 1px rgba(36, 70, 224, 0.14),
+    4px 4px 0 rgba(20, 26, 58, 0.12),
+    0 0 18px rgba(91, 123, 255, 0.16) !important;
+  color: #141a3a;
 }
 /* 浮层里的高亮项：左侧青条 + 品红底 */
-html[data-dsh-closure-skin] :is([role='menu'], [role='listbox']) :is([role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio'], [role='option']):is(:hover, :focus-visible, [data-highlighted], [aria-selected='true']) {
+html[data-dsh-nascence-skin] :is([role='menu'], [role='listbox']) :is([role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio'], [role='option']):is(:hover, :focus-visible, [data-highlighted], [aria-selected='true']) {
   border-radius: 0 !important;
-  background: var(--cl-sel-sheen) !important;
-  box-shadow: inset 2px 0 0 var(--cl-sel-edge) !important;
-  color: var(--cl-sel-ink) !important;
+  background: var(--tn-sel-sheen) !important;
+  box-shadow: inset 2px 0 0 var(--tn-sel-edge) !important;
+  color: var(--tn-sel-ink) !important;
 }
 
 /* ———— 推理等级菜单：按等级次序挂评级徽标（A / S / SS / SSS） ————
    等级项是 [role='menu'] 下那个 groups 容器里的 button[role='menuitemradio']，
    宿主按升序给出（Off → Low → High → Max），所以按位置对应徽标。 */
-html[data-dsh-closure-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio'] [class*='optionCopy'] {
+html[data-dsh-nascence-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio'] [class*='optionCopy'] {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
 }
-html[data-dsh-closure-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio'] [class*='optionCopy']::before {
+html[data-dsh-nascence-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio'] [class*='optionCopy']::before {
   content: '';
   flex: none;
   width: 20px;
@@ -2062,147 +2099,147 @@ html[data-dsh-closure-skin] [role='menu'] [class*='groups']:not([role]) > button
   background-size: contain;
   image-rendering: pixelated;
 }
-html[data-dsh-closure-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(1) [class*='optionCopy']::before {
+html[data-dsh-nascence-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(1) [class*='optionCopy']::before {
   background-image: url('${ICON_RANK_A}');
 }
-html[data-dsh-closure-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(2) [class*='optionCopy']::before {
+html[data-dsh-nascence-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(2) [class*='optionCopy']::before {
   background-image: url('${ICON_RANK_S}');
 }
-html[data-dsh-closure-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(3) [class*='optionCopy']::before {
+html[data-dsh-nascence-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(3) [class*='optionCopy']::before {
   background-image: url('${ICON_RANK_SS}');
 }
-html[data-dsh-closure-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(4) [class*='optionCopy']::before {
+html[data-dsh-nascence-skin] [role='menu'] [class*='groups']:not([role]) > button[role='menuitemradio']:nth-child(4) [class*='optionCopy']::before {
   background-image: url('${ICON_RANK_SSS}');
 }
 
 /* 选中行：列表 / 树 / 表格里的选中项；侧栏会话行保留自己的胶囊样式 */
-html[data-dsh-closure-skin] :is([role='option'], [role='treeitem'], [role='row'], [role='gridcell'], [role='listitem'])[aria-selected='true']:not([data-slot='sidebar'] [data-row-key]),
-html[data-dsh-closure-skin] [data-row-key][aria-selected='true']:not([data-slot='sidebar'] [data-row-key]) {
+html[data-dsh-nascence-skin] :is([role='option'], [role='treeitem'], [role='row'], [role='gridcell'], [role='listitem'])[aria-selected='true']:not([data-slot='sidebar'] [data-row-key]),
+html[data-dsh-nascence-skin] [data-row-key][aria-selected='true']:not([data-slot='sidebar'] [data-row-key]) {
   position: relative;
-  border: 1px solid var(--cl-sel-edge) !important;
+  border: 1px solid var(--tn-sel-edge) !important;
   border-left-width: 3px !important;
   border-radius: 0 !important;
-  background: var(--cl-sel-surface) !important;
-  box-shadow: var(--cl-sel-shadow) !important;
-  color: var(--cl-sel-ink) !important;
+  background: var(--tn-sel-surface) !important;
+  box-shadow: var(--tn-sel-shadow) !important;
+  color: var(--tn-sel-ink) !important;
 }
-html[data-dsh-closure-skin] :is([role='option'], [role='treeitem'], [role='row'])[aria-selected='true']:not([data-slot='sidebar'] [data-row-key]) :is([class*='subtitle' i], [class*='secondary' i], small) {
-  color: var(--cl-sel-ink-soft) !important;
+html[data-dsh-nascence-skin] :is([role='option'], [role='treeitem'], [role='row'])[aria-selected='true']:not([data-slot='sidebar'] [data-row-key]) :is([class*='subtitle' i], [class*='secondary' i], small) {
+  color: var(--tn-sel-ink-soft) !important;
 }
 
 /* 导航选中：页签 / 导航区里的 aria-current 条目 / 左栏单元格。
    排除 [data-index]：那是会话轮次导航条里的虚拟化刻度，不要选中包裹。 */
-html[data-dsh-closure-skin] [role='tab'][aria-selected='true'],
-html[data-dsh-closure-skin] [role='tablist'] :is(button, a)[aria-current]:not([aria-current='false']):not([data-index]),
-html[data-dsh-closure-skin] :is(nav, [role='navigation'], [class*='nav' i]) :is(button, a)[aria-current]:not([aria-current='false']):not([data-index]),
-html[data-dsh-closure-skin] [class*='navCell'][class*='active' i] {
-  border: 1px solid var(--cl-sel-edge) !important;
-  border-radius: var(--cl-sel-radius, 0) !important;
-  background: var(--cl-sel-surface) !important;
-  box-shadow: var(--cl-sel-shadow) !important;
-  color: var(--cl-sel-ink) !important;
+html[data-dsh-nascence-skin] [role='tab'][aria-selected='true'],
+html[data-dsh-nascence-skin] [role='tablist'] :is(button, a)[aria-current]:not([aria-current='false']):not([data-index]),
+html[data-dsh-nascence-skin] :is(nav, [role='navigation'], [class*='nav' i]) :is(button, a)[aria-current]:not([aria-current='false']):not([data-index]),
+html[data-dsh-nascence-skin] [class*='navCell'][class*='active' i] {
+  border: 1px solid var(--tn-sel-edge) !important;
+  border-radius: var(--tn-sel-radius, 0) !important;
+  background: var(--tn-sel-surface) !important;
+  box-shadow: var(--tn-sel-shadow) !important;
+  color: var(--tn-sel-ink) !important;
   letter-spacing: 0.04em;
 }
 
 /* 侧栏面板导航（插件 / 自动化任务 / 更多）的选中态：复用会话行那套选中效果 */
-html[data-dsh-closure-skin] [class*='panelList'] button[aria-current]:not([aria-current='false']):not([data-index]) {
-  --dsw-alias-label-primary: #e6fdff;
-  --dsw-alias-label-secondary: #8fe9f0;
-  --dsw-alias-label-tertiary: #6fd4df;
-  --dsw-alias-label-caption: #6fd4df;
-  border: 2px solid rgba(53, 224, 208, 0.7) !important;
+html[data-dsh-nascence-skin] [class*='panelList'] button[aria-current]:not([aria-current='false']):not([data-index]) {
+  --dsw-alias-label-primary: #e8ecf8;
+  --dsw-alias-label-secondary: #bcc8f5;
+  --dsw-alias-label-tertiary: #96a8e8;
+  --dsw-alias-label-caption: #96a8e8;
+  border: 2px solid rgba(91, 123, 255, 0.85) !important;
   border-radius: 999px !important;
   background:
-    repeating-linear-gradient(180deg, rgba(53, 224, 208, 0.09) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #3b70d0 0%, #2b56a8 55%, #1d3f82 100%) !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.06) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #3c5eff 0%, #2446e0 55%, #162d9e 100%) !important;
   box-shadow:
-    0 0 0 1px #05060f,
-    0 0 16px rgba(53, 224, 208, 0.35),
-    inset 0 0 16px rgba(53, 224, 208, 0.12) !important;
-  color: #e6fdff !important;
+    0 0 0 1px #0a0e24,
+    0 0 16px rgba(91, 123, 255, 0.36),
+    inset 0 0 16px rgba(140, 107, 255, 0.16) !important;
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [class*='panelList'] button[aria-current]:not([aria-current='false']):not([data-index]) {
-  --dsw-alias-label-primary: #12305f;
-  --dsw-alias-label-secondary: #2f5a8f;
-  --dsw-alias-label-tertiary: #4a6f9a;
-  --dsw-alias-label-caption: #4a6f9a;
-  border-color: rgba(53, 160, 208, 0.5) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [class*='panelList'] button[aria-current]:not([aria-current='false']):not([data-index]) {
+  --dsw-alias-label-primary: #141a3a;
+  --dsw-alias-label-secondary: #2a4099;
+  --dsw-alias-label-tertiary: #45527d;
+  --dsw-alias-label-caption: #45527d;
+  border-color: rgba(36, 70, 224, 0.58) !important;
   background:
-    repeating-linear-gradient(180deg, rgba(53, 160, 208, 0.06) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #d7e8ff 0%, #c3dbff 55%, #aecdf7 100%) !important;
+    repeating-linear-gradient(180deg, rgba(36, 70, 224, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #dce5ff 0%, #cad8ff 55%, #b8cbff 100%) !important;
   box-shadow:
-    0 0 0 1px rgba(43, 48, 184, 0.12),
-    0 0 12px rgba(53, 160, 208, 0.18),
-    inset 0 0 12px rgba(53, 160, 208, 0.06) !important;
-  color: #12305f !important;
+    0 0 0 1px rgba(36, 70, 224, 0.14),
+    0 0 12px rgba(91, 123, 255, 0.2),
+    inset 0 0 12px rgba(91, 123, 255, 0.08) !important;
+  color: #141a3a !important;
 }
 
-/* ———— 右栏（开始页）标签条：标签改成开始页卡片同款（方角 + 3px 顶条 + 扫描底） ———— */
-html[data-dsh-closure-skin] [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab]) {
+/* ———— 右栏（开始页）标签条 ———— */
+html[data-dsh-nascence-skin] [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab]) {
   box-sizing: border-box;
-  border: 1px solid var(--cl-retro-card-border) !important;
-  border-top: 3px solid var(--cl-retro-card-top) !important;
+  border: 1px solid var(--tn-retro-card-border) !important;
+  border-top: 3px solid var(--tn-retro-card-top) !important;
   border-radius: 0 !important;
-  background: var(--cl-retro-card-surface) !important;
-  box-shadow: var(--cl-retro-card-shadow) !important;
-  color: #cfc6e2 !important;
+  background: var(--tn-retro-card-surface) !important;
+  box-shadow: var(--tn-retro-card-shadow) !important;
+  color: #bcc8e7 !important;
   letter-spacing: 0.02em;
 }
-html[data-dsh-closure-skin] [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[aria-selected='true'],
-html[data-dsh-closure-skin] [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[data-dockkit-tab-active] {
-  border-top-color: #ff8ac8 !important;
+html[data-dsh-nascence-skin] [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[aria-selected='true'],
+html[data-dsh-nascence-skin] [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[data-dockkit-tab-active] {
+  border-top-color: #f5d76e !important;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, rgba(190, 80, 140, 0.2), rgba(60, 54, 140, 0.2)) !important;
-  color: #f2e9fb !important;
+    repeating-linear-gradient(180deg, rgba(232, 236, 248, 0.04) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(36, 70, 224, 0.26), rgba(140, 107, 255, 0.2)) !important;
+  color: #e8ecf8 !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab]) {
-  color: #4a3f63 !important;
-  background: linear-gradient(180deg, #ffffff 0 22%, #fcfaff 22% 45%, #f9f6fe 45% 70%, #f5f1fb 70%) !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab]) {
+  color: #45527d !important;
+  background: linear-gradient(180deg, #ffffff 0 22%, #fafbfe 22% 45%, #f4f6fc 45% 70%, #eef1fa 70%) !important;
 }
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[aria-selected='true'],
-html[data-dsh-closure-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[data-dockkit-tab-active] {
-  border-top-color: #d62c84 !important;
-  background: linear-gradient(180deg, #fdeef7 0%, #f7e8fb 55%, #efe4fb 100%) !important;
-  color: #3a205a !important;
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[aria-selected='true'],
+html[data-dsh-nascence-skin] body:not([data-ds-dark-theme]) [data-sidebar-right-open] :is([role='tab'], [data-dockkit-tab])[data-dockkit-tab-active] {
+  border-top-color: #2446e0 !important;
+  background: linear-gradient(180deg, #e8eeff 0%, #dce5ff 55%, #d0ddff 100%) !important;
+  color: #141a3a !important;
 }
 
 /* ———— 会话轮次导航条：去掉选中包裹，只留一根更粗的刻度 ————
    结构是 nav > div > div > button[data-index]，刻度画在按钮的 ::before 上；
    浅色模式刻度用紫、深色模式用青，横向加粗后仍然右对齐。 */
-html[data-dsh-closure-skin] nav button[data-index]::before {
+html[data-dsh-nascence-skin] nav button[data-index]::before {
   width: 24px !important;
   height: 3px !important;
   border-radius: 2px !important;
 }
-html[data-dsh-closure-skin] nav button[data-index][aria-current='true']::before,
-html[data-dsh-closure-skin] nav button[data-index]:is(:hover, :focus-visible)::before {
-  background: var(--cl-turn-ink) !important;
-  box-shadow: 0 0 6px var(--cl-turn-ink-glow) !important;
+html[data-dsh-nascence-skin] nav button[data-index][aria-current='true']::before,
+html[data-dsh-nascence-skin] nav button[data-index]:is(:hover, :focus-visible)::before {
+  background: var(--tn-turn-ink) !important;
+  box-shadow: 0 0 6px var(--tn-turn-ink-glow) !important;
 }
 
 /* ———— 输入框光标：深色青 / 浅色紫（原生形状，只改颜色） ———— */
-html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contenteditable='false'])):not([data-composer-chip-selected]) {
-  caret-color: var(--cl-caret-ink) !important;
+html[data-dsh-nascence-skin] :is(textarea, input, [contenteditable]:not([contenteditable='false'])):not([data-composer-chip-selected]) {
+  caret-color: var(--tn-caret-ink) !important;
 }
 `
 
     function BrandMark() {
-      return h('span', { className: 'cl-brand', 'aria-hidden': true },
+      return h('span', { className: 'tn-brand', 'aria-hidden': true },
         h('img', { src: LOGO, alt: '', draggable: false }))
     }
 
     function BrandName() {
-      return h('span', { className: 'cl-name' }, BRAND_NAME)
+      return h('span', { className: 'tn-name' }, BRAND_NAME)
     }
 
     function HeroLogo() {
-      return h('img', { className: 'cl-hero-logo', src: LOGO, alt: BRAND_NAME, draggable: false })
+      return h('img', { className: 'tn-hero-logo', src: LOGO, alt: BRAND_NAME, draggable: false })
     }
 
-    // ———— 皮肤设置：字体方案 / 中文字体 / 扫描线 ————
-    const SETTINGS_KEY = 'dshcl-closure-skin-settings'
-    const DEFAULT_SETTINGS = { font: 'mono', cjk: 'dengxian', scanlines: true }
+    // ———— 皮肤设置：字体方案 / 中文字体 / 扫描线 / 星野背景 ————
+    const SETTINGS_KEY = 'dshtn-nascence-skin-settings'
+    const DEFAULT_SETTINGS = { font: 'mono', cjk: 'dengxian', scanlines: true, starfield: true }
 
     function readSkinSettings() {
       try {
@@ -2213,6 +2250,7 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
           font: value && (value.font === 'pixel' || value.font === 'system') ? value.font : 'mono',
           cjk: value && value.cjk === 'yahei' ? 'yahei' : 'dengxian',
           scanlines: !(value && value.scanlines === false),
+          starfield: !(value && value.starfield === false),
         }
       } catch (err) {
         return { ...DEFAULT_SETTINGS }
@@ -2221,9 +2259,10 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
 
     function applySkinSettings(settings, persist) {
       const root = document.documentElement
-      root.dataset.clFont = settings.font
-      root.dataset.clCjk = settings.cjk
-      root.dataset.clScanlines = settings.scanlines ? 'on' : 'off'
+      root.dataset.tnFont = settings.font
+      root.dataset.tnCjk = settings.cjk
+      root.dataset.tnScanlines = settings.scanlines ? 'on' : 'off'
+      root.dataset.tnStarfield = settings.starfield ? 'on' : 'off'
       if (persist) {
         try {
           localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
@@ -2231,45 +2270,45 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
       }
     }
 
-    function ClosureSettingRow(title, description, control) {
-      return h('div', { className: 'clsk-row' },
-        h('div', { className: 'clsk-text' },
-          h('div', { className: 'clsk-title' }, title),
-          h('div', { className: 'clsk-desc' }, description)),
+    function NascenceSettingRow(title, description, control) {
+      return h('div', { className: 'tnsk-row' },
+        h('div', { className: 'tnsk-text' },
+          h('div', { className: 'tnsk-title' }, title),
+          h('div', { className: 'tnsk-desc' }, description)),
         control)
     }
 
-    function ClosureSelect(props) {
+    function NascenceSelect(props) {
       return h('select', {
-        className: 'clsk-select',
+        className: 'tnsk-select',
         value: props.value,
         disabled: props.disabled === true,
         onChange: (event) => { props.onChange(event.target.value) },
       }, props.options.map(([value, label]) => h('option', { key: value, value }, label)))
     }
 
-    function ClosureSwitch(props) {
+    function NascenceSwitch(props) {
       return h('button', {
         type: 'button',
-        className: props.checked ? 'clsk-switch is-on' : 'clsk-switch',
+        className: props.checked ? 'tnsk-switch is-on' : 'tnsk-switch',
         'aria-pressed': props.checked,
         onClick: () => { props.onChange(!props.checked) },
-      }, h('span', { className: 'clsk-knob', 'aria-hidden': true }))
+      }, h('span', { className: 'tnsk-knob', 'aria-hidden': true }))
     }
 
-    function ClosureSettings() {
+    function NascenceSettings() {
       const [state, setState] = React.useState(readSkinSettings)
       const update = (patch) => {
         const next = { ...state, ...patch }
         setState(next)
         applySkinSettings(next, true)
       }
-      return h('div', { className: 'clsk-page' },
-        h('div', { className: 'clsk-head' },
-          h('div', { className: 'clsk-heading' }, '可露希尔主题'),
-          h('div', { className: 'clsk-sub' }, '字体与外观只作用于这套主题，设置保存在本机。')),
-        h('div', { className: 'clsk-card' },
-          ClosureSettingRow('字体方案', '英文 Cascadia Mono；中文默认等线。', ClosureSelect({
+      return h('div', { className: 'tnsk-page' },
+        h('div', { className: 'tnsk-head' },
+          h('div', { className: 'tnsk-heading' }, 'Nascence 主题'),
+          h('div', { className: 'tnsk-sub' }, '字体与外观只作用于这套主题，设置保存在本机。')),
+        h('div', { className: 'tnsk-card' },
+          NascenceSettingRow('字体方案', '英文 Cascadia Mono；中文默认等线。', NascenceSelect({
             value: state.font,
             onChange: (font) => { update({ font }) },
             options: [
@@ -2278,7 +2317,7 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
               ['system', '系统默认'],
             ],
           })),
-          ClosureSettingRow('中文字体', '仅等宽方案生效。', ClosureSelect({
+          NascenceSettingRow('中文字体', '仅等宽方案生效。', NascenceSelect({
             value: state.cjk,
             onChange: (cjk) => { update({ cjk }) },
             disabled: state.font !== 'mono',
@@ -2287,16 +2326,20 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
               ['yahei', '微软雅黑'],
             ],
           })),
-          ClosureSettingRow('扫描线', 'CRT 扫描线与暗角。', ClosureSwitch({
+          NascenceSettingRow('扫描线', '柔和的 CRT 扫描线与暗角。', NascenceSwitch({
             checked: state.scanlines,
             onChange: (scanlines) => { update({ scanlines }) },
+          })),
+          NascenceSettingRow('星野背景', '柔和的深空星尘点阵背景。', NascenceSwitch({
+            checked: state.starfield,
+            onChange: (starfield) => { update({ starfield }) },
           }))
         )
       )
     }
 
     // —— 权限预设图标 ——
-    // 三个权限图标是纯 <svg>，没有 data-icon；按 path 指纹给「图标容器」打 data-cl-perm。
+    // 三个权限图标是纯 <svg>，没有 data-icon；按 path 指纹给「图标容器」打 data-tn-perm。
     // 只在 DOM 变动后的下一帧同步刷新（rAF 早于绘制），因此没有轮询带来的闪烁。
     function installPermissionGlyphs() {
       const FINGERPRINTS = [
@@ -2319,10 +2362,10 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
           }
         }
         if (id === null) {
-          if (element.hasAttribute('data-cl-perm')) element.removeAttribute('data-cl-perm')
+          if (element.hasAttribute('data-tn-perm')) element.removeAttribute('data-tn-perm')
           return
         }
-        if (element.getAttribute('data-cl-perm') !== id) element.setAttribute('data-cl-perm', id)
+        if (element.getAttribute('data-tn-perm') !== id) element.setAttribute('data-tn-perm', id)
       }
 
       function sweep(scope) {
@@ -2382,11 +2425,11 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
         const rs = Math.max(0, Math.round(c.right - d.right)) + 'px'
         if (ls !== lastL) {
           lastL = ls
-          dock.style.setProperty('--cl-dock-bleed-l', ls)
+          dock.style.setProperty('--tn-dock-bleed-l', ls)
         }
         if (rs !== lastR) {
           lastR = rs
-          dock.style.setProperty('--cl-dock-bleed-r', rs)
+          dock.style.setProperty('--tn-dock-bleed-r', rs)
         }
       }
 
@@ -2407,8 +2450,8 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
         const card = document.querySelector('[data-composer-card]')
         const dock = card !== null ? card.nextElementSibling : null
         if (dock !== null) {
-          dock.style.removeProperty('--cl-dock-bleed-l')
-          dock.style.removeProperty('--cl-dock-bleed-r')
+          dock.style.removeProperty('--tn-dock-bleed-l')
+          dock.style.removeProperty('--tn-dock-bleed-r')
         }
       }
     }
@@ -2417,12 +2460,12 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
       inject: ['slots'],
       apply(ctx) {
         const root = document.documentElement
-        root.setAttribute('data-dsh-closure-skin', '')
-        root.setAttribute('data-dsh-closure-mood', 'normal')
+        root.setAttribute('data-dsh-nascence-skin', '')
+        root.setAttribute('data-dsh-nascence-mood', 'normal')
         applySkinSettings(readSkinSettings(), false)
 
         const style = document.createElement('style')
-        style.setAttribute('data-plugin', 'dsh-closure-skin')
+        style.setAttribute('data-plugin', 'dsh-nascence-skin')
         style.textContent = CSS
         document.head.appendChild(style)
 
@@ -2443,7 +2486,7 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
         let sceneEl = null
         try {
           sceneEl = document.createElement('div')
-          sceneEl.className = 'cl-scene'
+          sceneEl.className = 'tn-scene'
           sceneEl.setAttribute('aria-hidden', 'true')
           document.body.appendChild(sceneEl)
         } catch (err) {
@@ -2454,7 +2497,7 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
         let controlsEl = null
         try {
           controlsEl = document.createElement('div')
-          controlsEl.className = 'cl-caption-controls'
+          controlsEl.className = 'tn-caption-controls'
           controlsEl.setAttribute('aria-hidden', 'true')
           document.body.appendChild(controlsEl)
         } catch (err) {
@@ -2486,21 +2529,21 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
         // 桌宠没装/路由没起时失败退避到 30s，别每 3s 打一次 404。
         async function poll() {
           try {
-            const res = await fetch('/dsh-closure/state', { cache: 'no-store' })
+            const res = await fetch('/dsh-nascence/state', { cache: 'no-store' })
             if (!res.ok) throw new Error('no state')
             const s = await res.json()
             if (disposed) return
             let mood = 'normal'
             if (s && s.balance && s.balance.low) mood = 'sad'
             else if (s && s.period === 'peak') mood = 'peak'
-            if (root.getAttribute('data-dsh-closure-mood') !== mood) {
-              root.setAttribute('data-dsh-closure-mood', mood)
+            if (root.getAttribute('data-dsh-nascence-mood') !== mood) {
+              root.setAttribute('data-dsh-nascence-mood', mood)
             }
             pollDelay = 5000
           } catch (err) {
             pollDelay = Math.min(pollDelay * 2, 30000)
-            if (!disposed && root.getAttribute('data-dsh-closure-mood') !== 'normal') {
-              root.setAttribute('data-dsh-closure-mood', 'normal')
+            if (!disposed && root.getAttribute('data-dsh-nascence-mood') !== 'normal') {
+              root.setAttribute('data-dsh-nascence-mood', 'normal')
             }
           }
           if (!disposed) timer = window.setTimeout(poll, pollDelay)
@@ -2510,24 +2553,24 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
         // 深度求索中的随机台词：按已用时分三档，每 6 秒换一句
         const RUNNING_LINES = {
           0: [
-            '这就帮你算...',
-            '让本天才看看这玩意儿...',
-            '唉，又来活了，工程部也是要休息的好吧...',
+            '正在校准星轨...',
+            '让我透过引力透镜看看...',
+            '星尘正在向视界汇聚...',
           ],
           1: [
-            '等一下，我的天才大脑正在转...',
-            '别催别催，在算了在算了...',
-            '可露希尔正在疯狂敲键盘...',
-            '正在调用工程部算力...',
-            '正在计算本次咨询的报价单...',
-            '这单的运算量有点大，博士，准备好你的龙门币了吗？',
+            '好宇宙…正在推演轨道...',
+            '吸积盘加速旋转中...',
+            'Nascence 正在整理星图...',
+            '正在观测事件视界内的波动...',
+            '把思路放进轨道转两圈...',
+            '星尘正在缓慢坍缩成答案...',
           ],
           2: [
-            '龙门币燃烧中...',
-            '正在绕过凯尔希的权限...',
-            '博士，这步推理可是要加钱的哦...',
-            '正在扣除博士的私房钱...',
-            '为什么这个逻辑它偏偏能跑...',
+            '星尘坍缩中，请稍候，观测者...',
+            '这条星轨比预想的深邃一些...',
+            '正在穿越引力奇点...',
+            '观测者，这次的推演消耗了不少星尘哦...',
+            '再给我一点时间，马上就能穿出视界...',
           ],
         }
         const runningState = new WeakMap()
@@ -2557,11 +2600,11 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
           state.suffix = suffix
           if (state.renderedLabel !== state.line) {
             state.renderedLabel = state.line
-            el.style.setProperty('--cl-running-label', JSON.stringify(state.line))
+            el.style.setProperty('--tn-running-label', JSON.stringify(state.line))
           }
           if (state.renderedSuffix !== suffix) {
             state.renderedSuffix = suffix
-            el.style.setProperty('--cl-running-suffix', JSON.stringify(suffix))
+            el.style.setProperty('--tn-running-suffix', JSON.stringify(suffix))
           }
         }
 
@@ -2608,14 +2651,14 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
 
         // 新会话首屏标题：随机替换“探索未至之境”
         const HERO_LINES = [
-          'Hello~博士今天有什么要帮忙的吗',
-          '我的工作台里应有尽有~',
-          '全自动检索上线！别客气，随便问！',
-          '罗德岛超级总工程师在线值班中~',
-          '只要在供货清单上，什么答案都能帮你搞定！',
-          '出血大服务！今天所有问题一律打十一折！',
-          '终端已就绪，博士！',
-          '今天想查点什么？',
+          '视界已展开，观测者。',
+          '欢迎回到星轨观测台，观测者。',
+          '今天的星尘流向很平静，想从哪里开始？',
+          '吸积盘运转正常，随时可以启程。',
+          '咔嚓——先把此刻的灵感框进视界吧。',
+          '引力场已校准，把问题交给我吧，观测者。',
+          '在时间静止的角落里，慢慢想也没关系。',
+          '今天想观测哪一片未知星域？',
         ]
         let lastHeroLine = ''
         let heroVisible = false
@@ -2623,15 +2666,15 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
 
         function stopHeroTyping() {
           if (heroTypeState !== null && heroTypeState.timer) window.clearInterval(heroTypeState.timer)
-          if (heroTypeState !== null && heroTypeState.el) heroTypeState.el.removeAttribute('data-cl-hero-typing')
+          if (heroTypeState !== null && heroTypeState.el) heroTypeState.el.removeAttribute('data-tn-hero-typing')
           heroTypeState = null
         }
 
         function startHeroTyping(title, phrase) {
           stopHeroTyping()
-          title.setAttribute('data-cl-hero-title', '')
-          title.setAttribute('data-cl-hero-typing', '')
-          title.style.setProperty('--cl-hero-label', JSON.stringify(phrase.slice(0, 1)))
+          title.setAttribute('data-tn-hero-title', '')
+          title.setAttribute('data-tn-hero-typing', '')
+          title.style.setProperty('--tn-hero-label', JSON.stringify(phrase.slice(0, 1)))
           const state = { el: title, phrase, index: 1, timer: 0 }
           heroTypeState = state
           state.timer = window.setInterval(() => {
@@ -2640,11 +2683,11 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
               return
             }
             state.index += 1
-            state.el.style.setProperty('--cl-hero-label', JSON.stringify(state.phrase.slice(0, state.index)))
+            state.el.style.setProperty('--tn-hero-label', JSON.stringify(state.phrase.slice(0, state.index)))
             if (state.index >= state.phrase.length) {
               window.clearInterval(state.timer)
               state.timer = 0
-              state.el.removeAttribute('data-cl-hero-typing')
+              state.el.removeAttribute('data-tn-hero-typing')
               if (heroTypeState === state) heroTypeState = null
             }
           }, 80)
@@ -2670,10 +2713,10 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
           if (!heroVisible) {
             heroVisible = true
             stopHeroTyping()
-            title.removeAttribute('data-cl-hero-title')
-            title.style.removeProperty('--cl-hero-label')
+            title.removeAttribute('data-tn-hero-title')
+            title.style.removeProperty('--tn-hero-label')
           }
-          if (!title.hasAttribute('data-cl-hero-title')) {
+          if (!title.hasAttribute('data-tn-hero-title')) {
             startHeroTyping(title, pickHeroLine())
           }
           return true
@@ -2694,31 +2737,32 @@ html[data-dsh-closure-skin] :is(textarea, input, [contenteditable]:not([contente
           try { if (permissionGlyphsDispose !== null) permissionGlyphsDispose() } catch (err) {}
           try { if (composerCapsuleDispose !== null) composerCapsuleDispose() } catch (err) {}
           permissionGlyphsDispose = null
-          root.removeAttribute('data-dsh-closure-skin')
-          root.removeAttribute('data-dsh-closure-mood')
-          root.removeAttribute('data-cl-font')
-          root.removeAttribute('data-cl-cjk')
-          root.removeAttribute('data-cl-scanlines')
+          root.removeAttribute('data-dsh-nascence-skin')
+          root.removeAttribute('data-dsh-nascence-mood')
+          root.removeAttribute('data-tn-font')
+          root.removeAttribute('data-tn-cjk')
+          root.removeAttribute('data-tn-scanlines')
+          root.removeAttribute('data-tn-starfield')
         })
 
         ctx.slots.inject('sidebar.brand.mark', () => ctx.slots.register({
-          name: 'sidebar.brand.mark', id: 'closure-brand',
+          name: 'sidebar.brand.mark', id: 'nascence-brand',
         }, BrandMark))
 
         ctx.slots.inject('sidebar.brand.name', () => ctx.slots.register({
-          name: 'sidebar.brand.name', id: 'closure-brand-name',
+          name: 'sidebar.brand.name', id: 'nascence-brand-name',
         }, BrandName))
 
         ctx.slots.inject('conversation.hero.brand.mark', () => ctx.slots.register({
-          name: 'conversation.hero.brand.mark', id: 'closure-hero-logo',
+          name: 'conversation.hero.brand.mark', id: 'nascence-hero-logo',
         }, HeroLogo))
 
         ctx.slots.inject('settings.section', () => ctx.slots.register({
           name: 'settings.section',
-          id: 'closure-skin',
+          id: 'nascence-skin',
           order: 100,
-          label: () => (document.documentElement.lang || '').toLowerCase().startsWith('zh') ? '可露希尔主题' : 'Closure Theme',
-        }, ClosureSettings))
+          label: () => (document.documentElement.lang || '').toLowerCase().startsWith('zh') ? 'Nascence 主题' : 'Nascence Theme',
+        }, NascenceSettings))
       },
     }
   },

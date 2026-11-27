@@ -19,6 +19,6 @@
 - 上游：https://github.com/theleagueof/orbitron
 - 打包来源：Fontsource `@fontsource/orbitron` 5.3.0（`orbitron-latin-900-normal.woff2`）
 - 许可证：SIL Open Font License 1.1（全文见 `LICENSE-FONT`）
-- 用途：仅用于顶栏居中的 `CLSR-TOKEN-BURNER` 字标；不参与正文。
+- 用途：仅用于顶栏居中的 `TMLS-EVENT-HORIZON` 字标；不参与正文。
 
-字体仅由本皮肤的 `lib/index.js` 通过 `/dsh-closure-skin/fonts/*` 静态路由同源提供，不依赖外部 CDN。若移除本皮肤，字体路由随插件一起释放。
+字体仅由本皮肤的 `lib/index.js` 通过 `/dsh-nascence-skin/fonts/*` 静态路由同源提供，不依赖外部 CDN。若移除本皮肤，字体路由随插件一起释放。
