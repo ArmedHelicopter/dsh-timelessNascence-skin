@@ -1,6 +1,6 @@
 {
   "name": "dsh-nascence-skin",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Timeless Nascence 配套皮肤：藏青 / 黑 / 白极简科技风，横向光痕纹样与启动动画",
   "type": "module",
   "main": "lib/index.js",
