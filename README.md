@@ -48,7 +48,8 @@
 
 - **深 / 浅双主题**：跟随宿主切换，两套都按同一套令牌收敛，不出现「半套皮肤」的割裂感。
 - **横向光痕**：标题栏下方与首屏 hero 各一道 1px 渐变（透明 → 钴蓝 → 白 → 透明），是整套皮肤唯一的装饰母题。
-- **启动动画**：`assets/splash.webm` 由 `/dsh-nascence-skin/assets/splash.webm` 提供（支持 Range），每个应用会话播放一次，点击或 Esc 跳过；结束后淡入 `Timeless Nascence` 字标再整体淡出。
+- **启动动画**：`assets/splash.webm` 由 `/dsh-nascence-skin/assets/splash.webm` 提供（支持 Range），每次启动应用播放一次（手动刷新与插件热重载不重播），点击或 Esc 跳过；结束后淡入 `Timeless Nascence` 字标再整体淡出。
+  - **本机自定义**：把你自己的 `splash.webm` 放到 `<DSH_HOME>/dsh-nascence-skin/splash.webm`（默认 `~/.dsh/dsh-nascence-skin/`），它会优先于包内的原创动画。该文件留在本机、不进入仓库——适合放私人剪辑等不能公开分发的素材。
 - **设置页接入**：在 **设置 → Nascence 主题** 里切换字体方案（默认无衬线，像素可选）、中文字体、星野背景（默认关）、启动动画及其声音。
 - **字标与文案**：顶栏 `Timeless Nascence`（字重 300、字距 .35em），侧栏 `TIMELESS NASCENCE`，首屏问候「来探索新的宇宙吧，管理员」。
 - **不接管原生图标**：不覆盖 DSH 自己的图标集，只保留重绘的 ∞ 徽标与引导图。

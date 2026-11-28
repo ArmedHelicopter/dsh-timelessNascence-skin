@@ -1115,7 +1115,7 @@ html[data-dsh-nascence-skin] :is(textarea, input, [contenteditable]:not([content
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   background: #000000;
   transition: opacity 500ms ease;
 }
@@ -1297,7 +1297,7 @@ html[data-dsh-nascence-skin] :is(textarea, input, [contenteditable]:not([content
     // 视频结束（或最长 4.2s）后淡入字标与光痕，停 0.6s，再整体 0.5s 淡出；点击 / Esc 跳过；
     // 视频加载失败直接静默移除。返回 dispose。
     const SPLASH_SESSION_KEY = 'dshtn-nascence-splash-shown'
-    const SPLASH_MAX_MS = 4200
+    const SPLASH_MAX_MS = 5600
     const SPLASH_LOAD_TIMEOUT_MS = 2500
     const SPLASH_CAPTION_MS = 500
     const SPLASH_HOLD_MS = 600
@@ -1305,11 +1305,17 @@ html[data-dsh-nascence-skin] :is(textarea, input, [contenteditable]:not([content
 
     function installSplash(settings) {
       if (!settings.splash) return null
+      // Electron 会把 sessionStorage 落盘并在下次启动时恢复，单纯的「本会话已播」标记会让
+      // 启动动画只在第一次安装后出现一次。改为记下「播放时页面的 timeOrigin」：每次应用启动
+      // 都是新页面（timeOrigin 变了）→ 播；插件热重载是同一页面（timeOrigin 不变）→ 不播；
+      // 用户手动刷新（navigation type = reload）→ 不播。
       try {
-        if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === '1') return null
-        window.sessionStorage.setItem(SPLASH_SESSION_KEY, '1')
+        const origin = String(Math.round(performance.timeOrigin || 0))
+        const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]
+        if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === origin) return null
+        window.sessionStorage.setItem(SPLASH_SESSION_KEY, origin)
+        if (nav && nav.type === 'reload') return null
       } catch (err) {
-        // sessionStorage 不可用时宁可不播，也不要每次热重载都播
         return null
       }
       if (!document.body) return null
@@ -1391,7 +1397,7 @@ html[data-dsh-nascence-skin] :is(textarea, input, [contenteditable]:not([content
       overlay.addEventListener('click', onClick)
       window.addEventListener('keydown', onKey, true)
 
-      video.src = SPLASH_URL
+      video.src = SPLASH_URL + '?t=' + Math.round(performance.timeOrigin || Date.now())
       document.body.appendChild(overlay)
 
       const play = () => {
